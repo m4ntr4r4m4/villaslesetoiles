@@ -1,26 +1,133 @@
 @import "tailwindcss";
 
+@theme {
+  /* Warm, paper-like neutrals — the site should feel printed, not screen-lit. */
+  --color-bone: #faf8f4;
+  --color-bone-deep: #f2eee6;
+  --color-ink: #17150f;
+  --color-ink-soft: #3d3830;
+  --color-muted: #6f6a5f;
+  --color-line: #e2dbcd;
+  --color-brass: #a4854e;
+  --color-brass-deep: #806536;
+  --color-night: #14120d;
+
+  --font-display: var(--font-cormorant), "Iowan Old Style", Georgia, serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  /* Reserve the scrollbar gutter permanently. Without this, locking body
+     scroll for the mobile menu removes the scrollbar, widens the viewport and
+     reflows every vw-sized image — the page appears to jump down on open and
+     back up on close. */
+  scrollbar-gutter: stable;
+  /* Deliberately NOT scroll-behavior: smooth. Applied to the root it also
+     animates Next's scroll-to-top on every navigation, and animates Chrome's
+     scroll-into-view when a control in the fixed header takes focus — both
+     read as the page scrolling on its own. Anchor targets carry their own
+     scroll-margin-top (see #properties) to clear the header. */
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bone);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* A scroll-driven animation ignores animation-duration, so the rule above
+     cannot switch it off. It has to be cancelled outright. */
+  .rise {
+    animation: none !important;
+  }
+}
+
+/* ---- Type utilities ------------------------------------------------ */
+
+@utility overline {
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--color-brass-deep);
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 300;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+}
+
+/* Focus ring that stays visible on photography as well as on paper. */
+@utility focus-ring {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 3px;
+}
+
+:where(a, button, input, textarea, select, summary):focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---- Entrance animation -------------------------------------------- */
+/* Purely decorative: content is fully visible and readable without JS,
+   the animation only runs once the element is observed. */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 0.9s var(--ease-out-soft) both;
+  animation-timeline: view();
+  animation-range: entry 0% cover 22%;
+}
+
+/* Browsers without scroll-driven animations simply show the content. */
+@supports not (animation-timeline: view()) {
+  .rise {
+    animation: none;
+  }
+}
+
+/* Home triptych: darkens the top-centre of the three photographs so the title
+   stays legible whichever panel sits behind it (tablets and up only — on phones
+   the title has its own dark band). */
+@media (min-width: 768px) {
+  .triptych-scrim {
+    background: radial-gradient(
+      ellipse 60% 100% at 50% 0%,
+      rgb(18 16 12 / 0.85),
+      rgb(18 16 12 / 0.5) 60%,
+      transparent
+    );
+  }
 }

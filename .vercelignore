@@ -1,0 +1,5 @@
+# Client proposal document — not part of the site
+proposal/
+
+# Local tooling: asset pipeline, screenshots, local deploy
+scripts/
