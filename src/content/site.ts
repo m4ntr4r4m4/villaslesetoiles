@@ -44,18 +44,18 @@ export type Contact = {
 
 /**
  * One contact per destination: each property sends its enquiries to the team
- * in charge of its destination. PROVISIONAL: the phone numbers fall back to
- * the historic one until the final WhatsApp numbers arrive; Marrakech already
- * has its own address and Instagram (from the owner's property sheets).
+ * in charge of its destination. Marrakech is final; Megève and Bali are
+ * PROVISIONAL and fall back to the historic number and address until their
+ * WhatsApp numbers arrive.
  */
 export const CONTACTS: Record<DestinationKey, Contact> = {
   marrakech: {
     label: { fr: "Équipe Marrakech", en: "Marrakech team", es: "Equipo de Marrakech" },
-    phone: "+33663103362",
-    phoneDisplay: "+33 6 63 10 33 62",
+    phone: "+212621811815",
+    phoneDisplay: "+212 6 21 81 18 15",
     email: "etoiledessables.marrakech@gmail.com",
     instagram: "etoiledessables.marrakech",
-    provisional: true,
+    provisional: false,
   },
   megeve: {
     label: { fr: "Équipe Megève", en: "Megève team", es: "Equipo de Megève" },
