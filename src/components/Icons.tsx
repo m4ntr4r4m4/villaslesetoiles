@@ -70,6 +70,13 @@ const paths: Record<FactIcon, React.ReactNode> = {
       <path d="M3 21h18M8 21v-5h2v5" />
     </>
   ),
+  gym: (
+    <>
+      <rect x="5" y="6.5" width="3" height="11" rx="1" />
+      <rect x="16" y="6.5" width="3" height="11" rx="1" />
+      <path d="M8 12h8M5 9.5H3v5h2M19 9.5h2v5h-2" />
+    </>
+  ),
   sauna: (
     <>
       <path d="M4 21h16" />

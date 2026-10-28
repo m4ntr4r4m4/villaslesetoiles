@@ -16,7 +16,7 @@ const CASA = "wetransfer_villa-kasbah-des-sables_2026-10-27_1407";
 const INAIA = "wetransfer_villa-inaia_2026-10-27_1448";
 const HATARI = "wetransfer_villa-hatari_2026-10-27_1331";
 const TARITA = "wetransfer_villa-tarita_2026-10-27_1258";
-const COCON = "wetransfer-cocon-des-sables";
+const COCON = "wetransfer_cocon-des-sables_2026-10-28_0906";
 
 const from = (dir, files) => files.map((f) => `${dir}/${f}`);
 
@@ -142,6 +142,7 @@ export const SELECTION = {
     "DSC_2812-HDR.jpg",
     "DSC_2815-HDR.jpg",
     "DSC_2827-HDR.jpg", // 08 bedroom
+    "DSC_2839-HDR.jpg", // 09 desk by the window, bedroom side
     "DSC_2824-HDR.jpg",
   ]),
 

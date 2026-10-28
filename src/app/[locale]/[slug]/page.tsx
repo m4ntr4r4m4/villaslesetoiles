@@ -186,6 +186,9 @@ function Location({ subject, locale }: { subject: Property | Estate; locale: Loc
       <div className="grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
         <div>
           <p className="display text-[1.6rem] leading-snug">{subject.location.label[locale]}</p>
+          {subject.location.access && (
+            <p className="mt-3 text-[0.9375rem] text-ink-soft">{subject.location.access[locale]}</p>
+          )}
           <p className="mt-4 text-[0.875rem] leading-[1.7] text-muted">{d.property.locationNote}</p>
         </div>
         <MapEmbed

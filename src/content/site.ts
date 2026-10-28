@@ -33,6 +33,8 @@ export type Contact = {
   phone: string;
   phoneDisplay: string;
   email: string;
+  /** Instagram handle, without the @. */
+  instagram?: string;
   /**
    * True until the owner sends the final details for this destination
    * (cahier des charges §7). Flagged on the /fr/validation page.
@@ -42,15 +44,17 @@ export type Contact = {
 
 /**
  * One contact per destination: each property sends its enquiries to the team
- * in charge of its destination. PROVISIONAL: all three currently fall back to
- * the historic number and address until the final WhatsApp numbers arrive.
+ * in charge of its destination. PROVISIONAL: the phone numbers fall back to
+ * the historic one until the final WhatsApp numbers arrive; Marrakech already
+ * has its own address and Instagram (from the owner's property sheets).
  */
 export const CONTACTS: Record<DestinationKey, Contact> = {
   marrakech: {
     label: { fr: "Équipe Marrakech", en: "Marrakech team", es: "Equipo de Marrakech" },
     phone: "+33663103362",
     phoneDisplay: "+33 6 63 10 33 62",
-    email: "genoyerjulia@gmail.com",
+    email: "etoiledessables.marrakech@gmail.com",
+    instagram: "etoiledessables.marrakech",
     provisional: true,
   },
   megeve: {

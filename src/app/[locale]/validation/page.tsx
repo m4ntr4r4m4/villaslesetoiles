@@ -86,6 +86,7 @@ function propertyRows(p: Property): Row[] {
       ...(b.detail ? [{ label: "Literie", value: b.detail }] : []),
     ]),
     { label: "Carte", value: p.location.label },
+    ...(p.location.access ? [{ label: "Accès", value: p.location.access }] : []),
   ];
 }
 
@@ -205,6 +206,7 @@ export default function ValidationPage() {
               <li key={d.key}>
                 <strong className="font-normal text-ink">{d.name.fr}</strong> — {c.label.fr},{" "}
                 {c.phoneDisplay}, {c.email}
+                {c.instagram && <>, Instagram @{c.instagram}</>}
                 {c.provisional && (
                   <span className="ml-2 text-brass-deep">(provisoire — coordonnées définitives à fournir)</span>
                 )}

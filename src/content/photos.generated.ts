@@ -669,7 +669,13 @@ export const PHOTOS: Record<string, Photo[]> = {
       "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACQAgCdASoQAAsAAwBSJZACdAYulq6V7e2dc13rwAD+k7Gf2wD6cyHmOp1rel30wlBggcHnRc1LhZbFXwjdQBiX+KaZY9lpHCQXLW+STGH58om+az2pBkVPSUFflYewQAA="
     },
     {
-      "src": "/photos/cocon/09-a3d7c0fd.jpg",
+      "src": "/photos/cocon/09-656c79a1.jpg",
+      "width": 2400,
+      "height": 1600,
+      "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQAgCdASoQAAsAAwBSJZACdAELhhUceJtAAP7uJU4gRHJwVL939i/5FlMwR/R+Lj3/ZAEzXkkSkAr69Zi1LWyrR9O+9yGler3N2a6Tpbu41D592vZ5CM6Wb4B+fFyuAAA="
+    },
+    {
+      "src": "/photos/cocon/10-a3d7c0fd.jpg",
       "width": 2400,
       "height": 1600,
       "blur": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABwAgCdASoQAAsAAwBSJYgCdG1/DyMsgOjDSR4AAP7YUU7l02aGApTl56xBGuLO61OhzRtUVyKogMdtpD/J9lFXnJYyXeJfbBhYDPoTbBXg7ih0S2waime37zJiHVb3tGCcn+mUAAA="

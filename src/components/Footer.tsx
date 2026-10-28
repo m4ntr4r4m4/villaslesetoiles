@@ -55,6 +55,16 @@ export function Footer({ locale }: { locale: Locale }) {
                 >
                   WhatsApp {contact.phoneDisplay}
                 </a>
+                {contact.instagram && (
+                  <a
+                    href={`https://www.instagram.com/${contact.instagram}/`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block py-1 text-sm text-bone/70 transition-colors hover:text-bone"
+                  >
+                    Instagram @{contact.instagram}
+                  </a>
+                )}
               </nav>
             );
           })}

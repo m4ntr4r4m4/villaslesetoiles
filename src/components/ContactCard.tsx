@@ -45,6 +45,16 @@ export function ContactCard({ locale, destination, message, subject, covers }: P
         <span className="mx-2 text-line">·</span>
         {d.contact.whatsappNote}
       </p>
+      {c.instagram && (
+        <a
+          href={`https://www.instagram.com/${c.instagram}/`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-1 inline-block py-1 text-[0.8125rem] text-muted underline-offset-4 hover:text-brass-deep hover:underline"
+        >
+          Instagram @{c.instagram}
+        </a>
+      )}
     </div>
   );
 }
