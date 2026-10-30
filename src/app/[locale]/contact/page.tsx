@@ -49,7 +49,15 @@ export default async function ContactPage({
         {d.contact.intro}
       </p>
 
-      <div className="mt-16 grid gap-12 border-t border-line pt-12 md:grid-cols-3 md:gap-8">
+      <div className="mt-16 max-w-3xl border-t border-line pt-12">
+        <h2 className="display text-[clamp(1.6rem,3.4vw,2.25rem)]">{d.contact.formTitle}</h2>
+        <p className="mt-4 max-w-lg text-[0.9375rem] leading-[1.85] text-ink-soft">
+          {d.contact.formHint}
+        </p>
+        <EnquiryForm locale={locale} />
+      </div>
+
+      <div className="mt-20 grid gap-12 border-t border-line pt-12 md:grid-cols-3 md:gap-8">
         {DESTINATIONS.map((dest) => (
           <div key={dest.key}>
             <p className="overline mb-3">{dest.name[locale]}</p>
@@ -65,14 +73,6 @@ export default async function ContactPage({
             />
           </div>
         ))}
-      </div>
-
-      <div className="mt-20 max-w-3xl border-t border-line pt-12">
-        <h2 className="display text-[clamp(1.6rem,3.4vw,2.25rem)]">{d.contact.formTitle}</h2>
-        <p className="mt-4 max-w-lg text-[0.9375rem] leading-[1.85] text-ink-soft">
-          {d.contact.formHint}
-        </p>
-        <EnquiryForm locale={locale} />
       </div>
     </section>
   );

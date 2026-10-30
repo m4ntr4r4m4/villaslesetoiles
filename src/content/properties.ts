@@ -11,10 +11,16 @@ export type FactIcon =
   | "staff"
   | "sauna"
   | "gym"
+  | "court"
   | "golf"
   | "link";
 
-export type Fact = { icon: FactIcon; label: I18n };
+export type Fact = {
+  icon: FactIcon;
+  label: I18n;
+  /** Shorter wording for the property cards, when `label` is too long. */
+  short?: I18n;
+};
 
 export type Section = { heading: I18n; items: I18n[] };
 
@@ -58,6 +64,11 @@ export type Estate = {
   intro: I18n[];
   /** Shared grounds and facilities. */
   grounds: I18n[];
+  /**
+   * Chips under the hero: what the houses offer between them, from their own
+   * `highlights`. Keep in step with the houses.
+   */
+  highlights: Fact[];
   photoKey: string;
   /**
    * For each gallery photo, in order, the house it shows (a property slug),
@@ -65,6 +76,8 @@ export type Estate = {
    */
   photoHouses: (string | null)[];
   hero: number;
+  /** A shared facility shown in its own section, with a gallery photo. */
+  feature?: { title: I18n; text: I18n; photo: number };
   location: Location;
   pending: Pending;
 };
@@ -223,14 +236,14 @@ export const ESTATES: Estate[] = [
         es: "Unas 2 hectáreas de jardines y olivar",
       },
       {
+        fr: "Terrain multisport clos : pickleball, basket, partagé par les maisons",
+        en: "Enclosed multi-sport court: pickleball, basketball, shared by the houses",
+        es: "Pista multideporte cerrada: pickleball, baloncesto, compartida por las casas",
+      },
+      {
         fr: "Trois maisons indépendantes, chacune avec son accès",
         en: "Three independent houses, each with its own access",
         es: "Tres casas independientes, cada una con su acceso",
-      },
-      {
-        fr: "Terrain multisport avec pickleball, partagé par les maisons",
-        en: "Multi-sport court with pickleball, shared by the houses",
-        es: "Pista multideporte con pickleball, compartida por las casas",
       },
       {
         fr: "Terrain de pétanque",
@@ -238,6 +251,25 @@ export const ESTATES: Estate[] = [
         es: "Pista de petanca",
       },
     ],
+    // Perle: pool, hammam & massages, gym, staff, Atlas view.
+    // Casa: pool, gym, massage room. Cocon: none listed yet.
+    highlights: [
+      { icon: "pool", label: { fr: "Deux piscines privées", en: "Two private pools", es: "Dos piscinas privadas" } },
+      { icon: "spa", label: { fr: "Hammam & salles de massage", en: "Hammam & massage rooms", es: "Hammam y salas de masajes" } },
+      { icon: "gym", label: { fr: "Deux salles de sport", en: "Two gyms", es: "Dos gimnasios" } },
+      { icon: "court", label: { fr: "Terrain multisport", en: "Multi-sport court", es: "Pista multideporte" } },
+      { icon: "staff", label: { fr: "Personnel de maison à Perle des Sables", en: "House staff at Perle des Sables", es: "Personal de servicio en Perle des Sables" } },
+      { icon: "view", label: { fr: "Vue sur l’Atlas", en: "Atlas view", es: "Vistas al Atlas" } },
+    ],
+    feature: {
+      title: { fr: "Le terrain multisport", en: "The multi-sport court", es: "La pista multideporte" },
+      text: {
+        fr: "Sur le domaine, un grand terrain clos et grillagé, partagé par les trois maisons : pickleball, basket, et de quoi improviser tous les matchs en famille ou entre amis. Un terrain de pétanque complète les jeux.",
+        en: "On the estate, a large enclosed, netted court shared by the three houses: pickleball, basketball, and room for any game you care to start with family or friends. A pétanque court completes the games.",
+        es: "En el dominio, una gran pista cerrada y con red, compartida por las tres casas: pickleball, baloncesto y espacio para improvisar cualquier partido en familia o entre amigos. Una pista de petanca completa los juegos.",
+      },
+      photo: 17,
+    },
     photoKey: "domaine",
     photoHouses: [
       null,
@@ -262,6 +294,7 @@ export const ESTATES: Estate[] = [
     hero: 1,
     location: MARRAKECH_PALMERAIE,
     pending: [
+      "Terrain multisport mis en avant (section dédiée + pictogramme) : pickleball d’après la fiche, basket d’après la photo. Autres sports possibles (tennis, foot…) ? Éclairage de nuit ?",
       "Le terrain multisport avec pickleball partagé est confirmé par les fiches Perle et Kasbah ; le terrain de pétanque reste à confirmer.",
       "Palmeraie confirmée par les fiches ; reste la position exacte à afficher sur la carte.",
       "Surface : le cahier des charges indique environ 2 ha pour le domaine, la fiche Perle un « jardin clos d’un hectare et demi » : confirmer les deux chiffres.",
@@ -293,9 +326,9 @@ export const PROPERTIES: Property[] = [
     },
     intro: [
       {
-        fr: "La grande maison du domaine, dans la Palmeraie : 1 000 m² de lignes contemporaines au milieu d’un jardin clos d’un hectare et demi planté d’oliviers, avec, au loin, les sommets de l’Atlas. L’intérieur est sobre et lumineux — grandes baies vitrées, hauts plafonds, un patio et une cheminée pour les soirées d’hiver.",
-        en: "The main house on the estate, in the Palmeraie: 1,000 m² of contemporary lines in the middle of a walled garden of one and a half hectares planted with olive trees, with the peaks of the Atlas in the distance. Inside, it is simple and full of light — wide glass doors, high ceilings, a patio and a fireplace for winter evenings.",
-        es: "La gran casa del dominio, en el Palmeral: 1.000 m² de líneas contemporáneas en medio de un jardín cerrado de hectárea y media plantado de olivos, con las cumbres del Atlas a lo lejos. El interior es sobrio y luminoso: grandes ventanales, techos altos, un patio y una chimenea para las noches de invierno.",
+        fr: "La grande maison du domaine, dans la Palmeraie : 1 000 m² de lignes contemporaines au milieu d’un jardin clos d’un hectare et demi planté d’oliviers, avec, au loin, les sommets de l’Atlas. L’intérieur, à la décoration contemporaine et ethnique, est sobre et lumineux — grandes baies vitrées, hauts plafonds, un patio et une cheminée pour les soirées d’hiver.",
+        en: "The main house on the estate, in the Palmeraie: 1,000 m² of contemporary lines in the middle of a walled garden of one and a half hectares planted with olive trees, with the peaks of the Atlas in the distance. Inside, the décor is contemporary and ethnic, simple and full of light — wide glass doors, high ceilings, a patio and a fireplace for winter evenings.",
+        es: "La gran casa del dominio, en el Palmeral: 1.000 m² de líneas contemporáneas en medio de un jardín cerrado de hectárea y media plantado de olivos, con las cumbres del Atlas a lo lejos. El interior, de decoración contemporánea y étnica, es sobrio y luminoso: grandes ventanales, techos altos, un patio y una chimenea para las noches de invierno.",
       },
       {
         fr: "Six chambres avec salle de bain, dont deux dans un pavillon indépendant de l’autre côté de la piscine, accueillent jusqu’à quatorze personnes avec les matelas d’appoint. Une piscine de 25 m, un hammam, une salle de massage et une salle de sport complètent la maison.",
@@ -310,8 +343,16 @@ export const PROPERTIES: Property[] = [
     ],
     capacity: { bedrooms: 6, bathrooms: 6, guests: 14, area: 1000 },
     highlights: [
-      { icon: "pool", label: { fr: "Piscine de 25 m, chauffée sur demande", en: "25 m pool, heated on request", es: "Piscina de 25 m, climatizada a petición" } },
-      { icon: "spa", label: { fr: "Hammam & massages", en: "Hammam & massages", es: "Hammam y masajes" } },
+      {
+        icon: "pool",
+        label: { fr: "Piscine de 25 m, chauffée sur demande", en: "25 m pool, heated on request", es: "Piscina de 25 m, climatizada a petición" },
+        short: { fr: "Piscine de 25 m", en: "25 m pool", es: "Piscina de 25 m" },
+      },
+      {
+        icon: "spa",
+        label: { fr: "Hammam & massages", en: "Hammam & massages", es: "Hammam y masajes" },
+        short: { fr: "Hammam", en: "Hammam", es: "Hammam" },
+      },
       { icon: "gym", label: { fr: "Salle de sport", en: "Gym", es: "Gimnasio" } },
       { icon: "staff", label: { fr: "Personnel de maison inclus", en: "House staff included", es: "Personal de servicio incluido" } },
       { icon: "view", label: { fr: "Vue sur l’Atlas", en: "Atlas view", es: "Vistas al Atlas" } },
@@ -330,9 +371,9 @@ export const PROPERTIES: Property[] = [
       },
       SHARED_COURT,
       {
-        fr: "Grand salon avec cheminée, salle à manger, salle TV avec piano, bureau, cuisine équipée",
-        en: "Large living room with fireplace, dining room, TV room with piano, study, fitted kitchen",
-        es: "Gran salón con chimenea, comedor, sala de televisión con piano, despacho, cocina equipada",
+        fr: "Grand salon avec cheminée, salle à manger, salle TV, bureau, cuisine équipée",
+        en: "Large living room with fireplace, dining room, TV room, study, fitted kitchen",
+        es: "Gran salón con chimenea, comedor, sala de televisión, despacho, cocina equipada",
       },
       { fr: "WC invités", en: "Guest WC", es: "Aseo de cortesía" },
       {
@@ -346,9 +387,9 @@ export const PROPERTIES: Property[] = [
         es: "Jardín cerrado de hectárea y media plantado de olivos",
       },
       {
-        fr: "Espace de jeux pour les enfants : balançoires, trampoline, tennis de table",
-        en: "Children’s play area: swings, trampoline, table tennis",
-        es: "Zona de juegos infantil: columpios, cama elástica, ping-pong",
+        fr: "Tennis de table",
+        en: "Table tennis",
+        es: "Ping-pong",
       },
       {
         fr: "Climatisation réversible, chauffage au sol, cheminées",
@@ -414,7 +455,11 @@ export const PROPERTIES: Property[] = [
         es: "Anticipo del 30 % al reservar, no reembolsable en caso de cancelación",
       },
       { fr: "Solde 4 semaines avant l’arrivée", en: "Balance due 4 weeks before arrival", es: "Saldo 4 semanas antes de la llegada" },
-      { fr: "Un bureau reste réservé à l’usage des propriétaires", en: "One study is kept for the owners’ use", es: "Un despacho queda reservado para uso de los propietarios" },
+      {
+        fr: "Certaines pièces sont réservées à l’usage des propriétaires et restent fermées",
+        en: "Some rooms are kept for the owners’ use and remain locked",
+        es: "Algunas estancias están reservadas para uso de los propietarios y permanecen cerradas",
+      },
       NO_EVENTS,
       NO_PETS,
     ],
@@ -441,12 +486,12 @@ export const PROPERTIES: Property[] = [
       },
     ],
     bedrooms: [
-      { name: { fr: "Chambre 1", en: "Bedroom 1", es: "Dormitorio 1" }, photos: [30] },
-      { name: { fr: "Chambre 2", en: "Bedroom 2", es: "Dormitorio 2" }, photos: [31] },
-      { name: { fr: "Chambre 3", en: "Bedroom 3", es: "Dormitorio 3" }, photos: [32, 33] },
-      { name: { fr: "Chambre 4", en: "Bedroom 4", es: "Dormitorio 4" }, photos: [34] },
-      { name: { fr: "Chambre 5", en: "Bedroom 5", es: "Dormitorio 5" }, photos: [35] },
-      { name: { fr: "Chambre 6", en: "Bedroom 6", es: "Dormitorio 6" }, photos: [36, 37] },
+      { name: { fr: "Chambre 1", en: "Bedroom 1", es: "Dormitorio 1" }, photos: [31, 32] },
+      { name: { fr: "Chambre 2", en: "Bedroom 2", es: "Dormitorio 2" }, photos: [33, 34] },
+      { name: { fr: "Chambre 3", en: "Bedroom 3", es: "Dormitorio 3" }, photos: [35, 36] },
+      { name: { fr: "Chambre 4", en: "Bedroom 4", es: "Dormitorio 4" }, photos: [37] },
+      { name: { fr: "Chambre 5", en: "Bedroom 5", es: "Dormitorio 5" }, photos: [38] },
+      { name: { fr: "Chambre 6", en: "Bedroom 6", es: "Dormitorio 6" }, photos: [39] },
     ],
     location: {
       ...MARRAKECH_PALMERAIE,
@@ -464,7 +509,7 @@ export const PROPERTIES: Property[] = [
       "Salle de sport : la fiche n’en dit pas plus ; l’équipement listé (cardio, musculation, haltères 5-30 kg, sac de frappe) est décrit d’après les photos 52-53 — à confirmer.",
       "La piscine intérieure a été supprimée (une salle de sport la remplace) : retirée du site. La vue sur l’Atlas, reprise de l’ancien site, reste à confirmer.",
       "Tarif du chauffage de la piscine ; tarif du hammam (250 €/semaine, ancien site) à confirmer.",
-      "Attribuer chaque photo de chambre à la bonne chambre (suite à l’étage, 3 chambres de la maison, 2 chambres du pavillon) — l’ordre actuel est provisoire.",
+      "Photos des chambres attribuées d’après les fichiers « chambre 1 - 1 » à « chambre 6 » envoyés le 30/10 (2 photos pour les chambres 1 à 3, 1 pour les chambres 4 à 6). Seules ces photos sont utilisées pour les chambres.",
       "Les photos « fire1/2/3 » (cheminée retouchée) n’ont pas été publiées : à confirmer.",
     ],
   },
@@ -491,9 +536,9 @@ export const PROPERTIES: Property[] = [
         es: "Bajo las palmeras del Palmeral, Casa des Sables es una casa hecha para bajar el ritmo. Tapial, tadelakt, lino y madera en bruto: los materiales son naturales, la luz es suave, y la casa se abre ampliamente a la piscina y a un jardín de cactus y hierbas silvestres.",
       },
       {
-        fr: "Quatre chambres avec lit king size, trois salles de bain et un WC invités accueillent huit personnes. Un grand salon ouvert sur le jardin, une salle à manger, une cuisine équipée avec coin bar et une terrasse ombragée pour les repas dehors ; la maison a aussi sa salle de sport et sa salle de massage.",
-        en: "Four bedrooms with king-size beds, three bathrooms and a guest WC sleep eight. A large living room opening onto the garden, a dining room, a fitted kitchen with a bar and a shaded terrace for meals outdoors; the house also has its own gym and massage room.",
-        es: "Cuatro dormitorios con cama king size, tres baños y un aseo de cortesía acogen a ocho personas. Un gran salón abierto al jardín, un comedor, una cocina equipada con barra y una terraza a la sombra para comer fuera; la casa cuenta también con gimnasio y sala de masajes.",
+        fr: "Quatre chambres avec lit king size, trois salles de bain et un WC invités accueillent huit personnes. Un grand salon ouvert sur le jardin, une salle à manger, un bureau, une cuisine équipée et une terrasse ombragée pour les repas dehors ; la maison a aussi sa salle de sport et sa salle de massage.",
+        en: "Four bedrooms with king-size beds, three bathrooms and a guest WC sleep eight. A large living room opening onto the garden, a dining room, a study, a fitted kitchen and a shaded terrace for meals outdoors; the house also has its own gym and massage room.",
+        es: "Cuatro dormitorios con cama king size, tres baños y un aseo de cortesía acogen a ocho personas. Un gran salón abierto al jardín, un comedor, un despacho, una cocina equipada y una terraza a la sombra para comer fuera; la casa cuenta también con gimnasio y sala de masajes.",
       },
       {
         fr: "On y vient pour se reposer, bouger un peu, manger dehors à l’ombre et profiter du calme de la campagne, à quinze minutes seulement de l’animation de la Médina.",
@@ -514,8 +559,8 @@ export const PROPERTIES: Property[] = [
         es: "Piscina privada y tumbonas, climatizada a petición (con suplemento)",
       },
       { fr: "Salon d’été et salle à manger sous pergola", en: "Covered summer lounge and outdoor dining", es: "Salón de verano y comedor bajo pérgola" },
-      { fr: "Grand salon ouvert sur le jardin, salle à manger", en: "Large living room opening onto the garden, dining room", es: "Gran salón abierto al jardín, comedor" },
-      { fr: "Cuisine équipée avec coin bar", en: "Fitted kitchen with bar", es: "Cocina equipada con barra" },
+      { fr: "Grand salon ouvert sur le jardin, salle à manger, bureau", en: "Large living room opening onto the garden, dining room, study", es: "Gran salón abierto al jardín, comedor, despacho" },
+      { fr: "Cuisine équipée", en: "Fitted kitchen", es: "Cocina equipada" },
       { fr: "Terrasse ombragée pour les repas", en: "Shaded terrace for meals", es: "Terraza a la sombra para comer" },
       { fr: "WC invités", en: "Guest WC", es: "Aseo de cortesía" },
       { fr: "Salle de sport", en: "Gym", es: "Gimnasio" },
@@ -543,6 +588,7 @@ export const PROPERTIES: Property[] = [
     pending: [
       "La fiche du propriétaire et les photos nomment cette maison « Kasbah des Sables », le cahier des charges « Casa des Sables » : quel nom garder ?",
       "Mis à jour d’après la fiche « Kasbah des Sables – Générale » : 4 chambres, 3 salles de bain + WC invités, 8 voyageurs.",
+      "Coin bar retiré de la cuisine (comme pour Villa Inaïa) : confirmer qu’il n’y en a pas.",
       "Photos de chambres regroupées en 4 chambres (les photos 17, 18 et 20 semblent montrer la même chambre) : confirmer.",
       "Surface de la maison.",
       "Linge, transfert aéroport, courses : inclus ou non ? Tarif du chauffage de la piscine.",
@@ -568,9 +614,9 @@ export const PROPERTIES: Property[] = [
     },
     intro: [
       {
-        fr: "Plus petite et plus secrète, Cocon des Sables est la troisième maison du domaine Étoile des Sables : une maison de plain-pied aux murs couleur sable, posée dans un jardin de graminées et d’oliviers.",
-        en: "Smaller and more secluded, Cocon des Sables is the third house on the Étoile des Sables estate: a single-storey, sand-coloured house set in a garden of grasses and olive trees.",
-        es: "Más pequeña y recogida, Cocon des Sables es la tercera casa del dominio Étoile des Sables: una casa de una sola planta, de muros color arena, en un jardín de gramíneas y olivos.",
+        fr: "Plus petite et plus secrète, Cocon des Sables est la troisième maison du domaine Étoile des Sables : une maison de plain-pied d’environ 50 m², aux murs couleur sable, posée dans un jardin de graminées et d’oliviers. Elle accueille deux à quatre personnes, avec une chambre, une salle d’eau et un salon avec cuisine et canapé-lit deux places.",
+        en: "Smaller and more secluded, Cocon des Sables is the third house on the Étoile des Sables estate: a single-storey, sand-coloured house of about 50 m², set in a garden of grasses and olive trees. It sleeps two to four, with one bedroom, a shower room and a living room with a kitchen and a double sofa bed.",
+        es: "Más pequeña y recogida, Cocon des Sables es la tercera casa del dominio Étoile des Sables: una casa de una sola planta de unos 50 m², de muros color arena, en un jardín de gramíneas y olivos. Acoge de dos a cuatro personas, con un dormitorio, un baño con ducha y un salón con cocina y sofá cama de dos plazas.",
       },
       {
         fr: "De grandes baies vitrées ouvrent le séjour sur une terrasse abritée par une voile d’ombrage. Indépendante, avec son propre accès, la maison se loue seule ou avec Perle des Sables et Casa des Sables.",
@@ -578,11 +624,15 @@ export const PROPERTIES: Property[] = [
         es: "Grandes ventanales abren el salón a una terraza protegida por una vela de sombra. Independiente, con su propio acceso, la casa se alquila sola o junto con Perle des Sables y Casa des Sables.",
       },
     ],
-    capacity: {},
+    capacity: { bedrooms: 1, bathrooms: 1, guests: 4, area: 50 },
     highlights: [],
     amenities: [
-      { fr: "Maison de plain-pied", en: "Single-storey house", es: "Casa de una sola planta" },
-      { fr: "Séjour ouvert avec coin cuisine", en: "Open living room with kitchen", es: "Salón abierto con cocina" },
+      { fr: "Maison de plain-pied d’environ 50 m²", en: "Single-storey house of about 50 m²", es: "Casa de una sola planta de unos 50 m²" },
+      {
+        fr: "Salon avec cuisine et canapé-lit deux places",
+        en: "Living room with kitchen and a double sofa bed",
+        es: "Salón con cocina y sofá cama de dos plazas",
+      },
       { fr: "Terrasse ombragée par une voile", en: "Terrace shaded by a sail", es: "Terraza con vela de sombra" },
       { fr: "Jardin de graminées et d’oliviers", en: "Garden of grasses and olive trees", es: "Jardín de gramíneas y olivos" },
       { fr: "Chambre avec salle d’eau", en: "Bedroom with shower room", es: "Dormitorio con baño" },
@@ -598,8 +648,7 @@ export const PROPERTIES: Property[] = [
     photoKey: "cocon",
     hero: 1,
     pending: [
-      "Photos reçues (livraison du 28/10) : 10 vues — extérieurs, séjour, une chambre, un coin bureau, une salle d’eau. Confirmer qu’il n’y a qu’une chambre ; sinon, prévoir au moins une photo de chacune.",
-      "Nombre de chambres, de salles de bain et capacité d’accueil ; surface.",
+      "Mis à jour d’après le message du propriétaire : 2 à 4 personnes, environ 50 m², 1 chambre, 1 salle d’eau, salon avec cuisine et canapé-lit 2 places. Taille du lit de la chambre ?",
       "Piscine : la maison a-t-elle la sienne, ou accès à celle d’une autre maison du domaine ?",
       "Équipements, services inclus (personnel de maison ?) et services en supplément avec tarifs.",
       ESTATE_CONDITIONS_PENDING,
@@ -625,9 +674,9 @@ export const PROPERTIES: Property[] = [
         es: "Independiente del dominio Étoile des Sables, Villa Inaïa es una villa contemporánea de líneas sencillas, hecha de piedra, madera y luz. Sus amplios volúmenes se abren a un jardín de olivos, agaves y cactus, con una larga piscina y una pérgola para vivir fuera de la mañana a la noche.",
       },
       {
-        fr: "Cinq suites avec lit king size et salle de bain accueillent dix personnes. La suite principale a une baignoire îlot face à la vue, et une suite à l’étage a sa propre terrasse. Un grand salon avec cheminée, un patio intérieur planté, une salle à manger pour dix et une cuisine équipée avec coin bar complètent la maison.",
-        en: "Five suites with king-size beds and private bathrooms sleep ten. The master suite has a freestanding bathtub facing the view, and one suite upstairs has its own terrace. A large living room with fireplace, a planted inner patio, a dining room for ten and a fitted kitchen with a bar complete the house.",
-        es: "Cinco suites con cama king size y baño propio acogen a diez personas. La suite principal tiene una bañera exenta frente a las vistas, y una suite en la planta superior tiene su propia terraza. Un gran salón con chimenea, un patio interior ajardinado, un comedor para diez y una cocina equipada con barra completan la casa.",
+        fr: "Cinq suites avec lit king size et salle de bain accueillent dix personnes. La suite principale a une baignoire îlot face à la vue, et une suite à l’étage a sa propre terrasse. Un grand salon avec cheminée, un patio intérieur planté, une salle à manger pour dix et une cuisine équipée complètent la maison.",
+        en: "Five suites with king-size beds and private bathrooms sleep ten. The master suite has a freestanding bathtub facing the view, and one suite upstairs has its own terrace. A large living room with fireplace, a planted inner patio, a dining room for ten and a fitted kitchen complete the house.",
+        es: "Cinco suites con cama king size y baño propio acogen a diez personas. La suite principal tiene una bañera exenta frente a las vistas, y una suite en la planta superior tiene su propia terraza. Un gran salón con chimenea, un patio interior ajardinado, un comedor para diez y una cocina equipada completan la casa.",
       },
       {
         fr: "La villa se trouve dans un quartier résidentiel calme, juste à côté d’Amelkis et de son golf, à quinze minutes de la Médina.",
@@ -650,7 +699,7 @@ export const PROPERTIES: Property[] = [
       { fr: "Salon extérieur et grande table sous pergola", en: "Outdoor lounge and large table under a pergola", es: "Salón exterior y gran mesa bajo pérgola" },
       { fr: "Terrasses à l’étage avec vue dégagée", en: "Upstairs terraces with open views", es: "Terrazas en la planta superior con vistas despejadas" },
       { fr: "Grand salon avec cheminée et patio intérieur planté", en: "Large living room with fireplace and planted inner patio", es: "Gran salón con chimenea y patio interior ajardinado" },
-      { fr: "Salle à manger pour dix, cuisine équipée avec coin bar", en: "Dining room for ten, fitted kitchen with bar", es: "Comedor para diez, cocina equipada con barra" },
+      { fr: "Salle à manger pour dix, cuisine équipée", en: "Dining room for ten, fitted kitchen", es: "Comedor para diez, cocina equipada" },
       { fr: "Suite principale avec baignoire îlot", en: "Master suite with freestanding bathtub", es: "Suite principal con bañera exenta" },
       { fr: "Climatisation dans toute la villa", en: "Air conditioning throughout", es: "Aire acondicionado en toda la villa" },
       { fr: "Wi-Fi fibre", en: "Fibre Wi-Fi", es: "Wi-Fi de fibra" },
@@ -704,9 +753,9 @@ export const PROPERTIES: Property[] = [
     },
     intro: [
       {
-        fr: "Un authentique chalet de charme en vieux bois de 180 m², à Demi-Quartier, à 4 km du centre de Megève et à 1,5 km des remontées mécaniques de la Princesse.",
-        en: "A genuine, characterful 180 m² chalet built of old timber, in Demi-Quartier, 4 km from the centre of Megève and 1.5 km from the Princesse ski lifts.",
-        es: "Un auténtico chalet con encanto de madera antigua, de 180 m², en Demi-Quartier, a 4 km del centro de Megève y a 1,5 km de los remontes de la Princesse.",
+        fr: "Un authentique chalet de charme en vieux bois de 200 m², à Demi-Quartier, à 4 km du centre de Megève et à 1,5 km des remontées mécaniques de la Princesse.",
+        en: "A genuine, characterful 200 m² chalet built of old timber, in Demi-Quartier, 4 km from the centre of Megève and 1.5 km from the Princesse ski lifts.",
+        es: "Un auténtico chalet con encanto de madera antigua, de 200 m², en Demi-Quartier, a 4 km del centro de Megève y a 1,5 km de los remontes de la Princesse.",
       },
       {
         fr: "Quatre chambres pour dix personnes, un sauna, une cheminée et une vue magnifique sur le Mont-Blanc, dans un quartier résidentiel très calme.",
@@ -714,7 +763,7 @@ export const PROPERTIES: Property[] = [
         es: "Cuatro dormitorios para diez personas, sauna, chimenea y una vista magnífica al Mont Blanc, en una zona residencial muy tranquila.",
       },
     ],
-    capacity: { bedrooms: 4, bathrooms: 3, guests: 10, area: 180 },
+    capacity: { bedrooms: 4, bathrooms: 3, guests: 10, area: 200 },
     highlights: [
       { icon: "sauna", label: { fr: "Sauna", en: "Sauna", es: "Sauna" } },
       { icon: "view", label: { fr: "Vue Mont-Blanc", en: "Mont Blanc view", es: "Vistas al Mont Blanc" } },
@@ -743,14 +792,9 @@ export const PROPERTIES: Property[] = [
     ],
     included: [
       { fr: "Ménage de fin de séjour", en: "End-of-stay cleaning", es: "Limpieza de fin de estancia" },
+      { fr: "Service de conciergerie Boutiq Chalet", en: "Boutiq Chalet concierge service", es: "Servicio de conserjería de Boutiq Chalet" },
     ],
-    extras: [
-      {
-        fr: "Draps et serviettes non fournis : location possible dans la station, ou linge personnel",
-        en: "Sheets and towels are not provided: they can be hired in the resort, or bring your own",
-        es: "No se incluyen sábanas ni toallas: pueden alquilarse en la estación o traer las propias",
-      },
-    ],
+    extras: [],
     conditions: [
       { fr: "Séjour de 7 nuits minimum", en: "7-night minimum stay", es: "Estancia mínima de 7 noches" },
       { fr: "Caution de 2 000 €", en: "€2,000 deposit", es: "Fianza de 2.000 €" },
@@ -764,12 +808,32 @@ export const PROPERTIES: Property[] = [
     ],
     more: [
       {
+        heading: { fr: "Tarifs à la semaine", en: "Weekly rates", es: "Tarifas por semana" },
+        items: [
+          { fr: "Semaine de Noël : 9 920 €", en: "Christmas week: €9,920", es: "Semana de Navidad: 9.920 €" },
+          { fr: "Semaine du jour de l’an : 12 400 €", en: "New Year week: €12,400", es: "Semana de Año Nuevo: 12.400 €" },
+          {
+            fr: "Janvier, février, mars hors vacances scolaires : 7 440 €",
+            en: "January, February, March outside French school holidays: €7,440",
+            es: "Enero, febrero y marzo fuera de vacaciones escolares: 7.440 €",
+          },
+          { fr: "Vacances de février : 9 920 €", en: "February school holidays: €9,920", es: "Vacaciones escolares de febrero: 9.920 €" },
+          { fr: "Été (juillet, août) : 5 580 €", en: "Summer (July, August): €5,580", es: "Verano (julio y agosto): 5.580 €" },
+          { fr: "Intersaison : 4 960 €", en: "Between seasons: €4,960", es: "Temporada intermedia: 4.960 €" },
+          {
+            fr: "Ménage de fin de séjour et conciergerie Boutiq Chalet compris",
+            en: "End-of-stay cleaning and Boutiq Chalet concierge included",
+            es: "Limpieza de fin de estancia y conserjería de Boutiq Chalet incluidas",
+          },
+        ],
+      },
+      {
         heading: { fr: "Organisation du chalet", en: "Layout", es: "Distribución del chalet" },
         items: [
           {
-            fr: "Rez-de-chaussée : chambres 1, 2 et 3",
-            en: "Ground floor: bedrooms 1, 2 and 3",
-            es: "Planta baja: dormitorios 1, 2 y 3",
+            fr: "Rez-de-chaussée : chambres 2, 3 et 4",
+            en: "Ground floor: bedrooms 2, 3 and 4",
+            es: "Planta baja: dormitorios 2, 3 y 4",
           },
           {
             fr: "Rez-de-jardin : salon, salle à manger, cuisine, coin télévision, accès à la terrasse et au jardin",
@@ -777,49 +841,34 @@ export const PROPERTIES: Property[] = [
             es: "Planta jardín: salón, comedor, cocina, rincón de televisión, acceso a la terraza y al jardín",
           },
           {
-            fr: "1er étage : chambre 4",
-            en: "First floor: bedroom 4",
-            es: "Primera planta: dormitorio 4",
+            fr: "1er étage : chambre 1",
+            en: "First floor: bedroom 1",
+            es: "Primera planta: dormitorio 1",
           },
         ],
       },
     ],
     bedrooms: [
       {
-        name: { fr: "Chambre 1 — rez-de-chaussée", en: "Bedroom 1 — ground floor", es: "Dormitorio 1 — planta baja" },
-        detail: {
-          fr: "Matelas 160 × 200 · couette 240 × 260 · 4 oreillers 50 × 70",
-          en: "Mattress 160 × 200 cm · duvet 240 × 260 · 4 pillows 50 × 70",
-          es: "Colchón de 160 × 200 · edredón de 240 × 260 · 4 almohadas de 50 × 70",
-        },
-        photos: [16],
+        name: { fr: "Chambre 1 — 1er étage", en: "Bedroom 1 — first floor", es: "Dormitorio 1 — primera planta" },
+        photos: [15],
       },
       {
         name: { fr: "Chambre 2 — rez-de-chaussée", en: "Bedroom 2 — ground floor", es: "Dormitorio 2 — planta baja" },
-        detail: {
-          fr: "Matelas 160 × 200 · couette 240 × 260 · 4 oreillers 50 × 70",
-          en: "Mattress 160 × 200 cm · duvet 240 × 260 · 4 pillows 50 × 70",
-          es: "Colchón de 160 × 200 · edredón de 240 × 260 · 4 almohadas de 50 × 70",
-        },
-        photos: [17, 18],
+        photos: [16],
       },
       {
         name: { fr: "Chambre 3 — rez-de-chaussée", en: "Bedroom 3 — ground floor", es: "Dormitorio 3 — planta baja" },
         detail: {
-          fr: "Lit double 180 × 200 (2 matelas joints), couette 240 × 260, 4 oreillers 50 × 70 ; dans un second espace, 2 lits superposés 90 × 200, couettes 140 × 200, 2 oreillers 50 × 70 chacun",
-          en: "Double bed 180 × 200 cm (2 mattresses together), duvet 240 × 260, 4 pillows 50 × 70; in a second area, 2 bunk beds 90 × 200 cm, duvets 140 × 200, 2 pillows 50 × 70 each",
-          es: "Cama doble de 180 × 200 (2 colchones juntos), edredón de 240 × 260, 4 almohadas de 50 × 70; en un segundo espacio, 2 literas de 90 × 200, edredones de 140 × 200, 2 almohadas de 50 × 70 cada una",
+          fr: "Lit double ; dans un second espace, deux lits superposés",
+          en: "Double bed; in a second area, two bunk beds",
+          es: "Cama doble; en un segundo espacio, dos literas",
         },
-        photos: [19, 20],
+        photos: [17, 18],
       },
       {
-        name: { fr: "Chambre 4 — 1er étage", en: "Bedroom 4 — first floor", es: "Dormitorio 4 — primera planta" },
-        detail: {
-          fr: "Matelas 180 × 200 · couette 240 × 260 · 4 oreillers 50 × 70",
-          en: "Mattress 180 × 200 cm · duvet 240 × 260 · 4 pillows 50 × 70",
-          es: "Colchón de 180 × 200 · edredón de 240 × 260 · 4 almohadas de 50 × 70",
-        },
-        photos: [15],
+        name: { fr: "Chambre 4 — rez-de-chaussée", en: "Bedroom 4 — ground floor", es: "Dormitorio 4 — planta baja" },
+        photos: [19],
       },
     ],
     location: {
@@ -835,9 +884,10 @@ export const PROPERTIES: Property[] = [
     photoKey: "megeve",
     hero: 1,
     pending: [
-      "Attribuer chaque photo de chambre à la bonne chambre — l’attribution actuelle est une proposition.",
+      "Photos des chambres d’après les fichiers « bed 1 » à « bed 4 » envoyés le 30/10 (2 photos pour la chambre 3). « bed 1 » est la chambre mansardée : elle devient la chambre 1 (1er étage) et l’ancienne chambre 4 devient la chambre 4 du rez-de-chaussée. Les dimensions de literie ont été retirées à la demande du propriétaire.",
       "La photo d’ouverture (chalet sous la neige) semble retouchée : confirmer qu’elle peut être utilisée.",
-      "Confirmer que le chalet est loué sans personnel de maison (seul le ménage de fin de séjour est inclus).",
+      "Inclus : ménage de fin de séjour et conciergerie Boutiq Chalet (d’après la grille de prix). Draps et serviettes : la mention « non fournis » a été retirée — préciser s’ils sont fournis.",
+      "Tarifs : « Intersaison 4 960 € » apparaissait deux fois dans la grille, affiché une seule fois. Préciser les dates de chaque période si besoin.",
       "Caution : l’ancien site indiquait 2 000 € en français mais 3 000 € en anglais. Le nouveau site affiche 2 000 € partout — à confirmer.",
       "Avis clients authentiques pour ce chalet.",
     ],
@@ -883,9 +933,9 @@ export const PROPERTIES: Property[] = [
     extras: [],
     conditions: [],
     bedrooms: [
-      { name: { fr: "Chambre 1", en: "Bedroom 1", es: "Dormitorio 1" }, photos: [8, 9] },
-      { name: { fr: "Chambre 2", en: "Bedroom 2", es: "Dormitorio 2" }, photos: [10] },
-      { name: { fr: "Chambre 3", en: "Bedroom 3", es: "Dormitorio 3" }, photos: [12, 11] },
+      { name: { fr: "Chambre 1", en: "Bedroom 1", es: "Dormitorio 1" }, photos: [8, 9, 10] },
+      { name: { fr: "Chambre 2", en: "Bedroom 2", es: "Dormitorio 2" }, photos: [11, 12, 13] },
+      { name: { fr: "Chambre 3", en: "Bedroom 3", es: "Dormitorio 3" }, photos: [15, 14, 16, 17] },
     ],
     location: {
       label: { fr: "Umalas, Bali — Indonésie", en: "Umalas, Bali — Indonesia", es: "Umalas, Bali — Indonesia" },
@@ -897,6 +947,7 @@ export const PROPERTIES: Property[] = [
     hero: 1,
     pending: [
       "Capacité d’accueil (nombre de personnes).",
+      "Photos des chambres complétées avec le dossier Google Drive de Bali Exception (29/10) : vérifier l’attribution chambre par chambre.",
       "Services inclus (personnel, petit-déjeuner, ménage…) et services en supplément avec tarifs.",
       "Conditions de location (caution, durée minimale, acompte).",
       "Avis clients authentiques pour cette villa.",
@@ -946,10 +997,10 @@ export const PROPERTIES: Property[] = [
     extras: [],
     conditions: [],
     bedrooms: [
-      { name: { fr: "Suite 1", en: "Suite 1", es: "Suite 1" }, photos: [10, 11] },
-      { name: { fr: "Suite 2", en: "Suite 2", es: "Suite 2" }, photos: [12] },
-      { name: { fr: "Suite 3", en: "Suite 3", es: "Suite 3" }, photos: [13] },
-      { name: { fr: "Suite 4 — à l’étage", en: "Suite 4 — upstairs", es: "Suite 4 — planta superior" }, photos: [14] },
+      { name: { fr: "Suite 1", en: "Suite 1", es: "Suite 1" }, photos: [10, 11, 12, 13] },
+      { name: { fr: "Suite 2", en: "Suite 2", es: "Suite 2" }, photos: [14, 15, 16] },
+      { name: { fr: "Suite 3", en: "Suite 3", es: "Suite 3" }, photos: [17, 18, 19] },
+      { name: { fr: "Suite 4 — à l’étage", en: "Suite 4 — upstairs", es: "Suite 4 — planta superior" }, photos: [20, 21, 22] },
     ],
     location: {
       label: { fr: "Umalas, Bali — Indonésie", en: "Umalas, Bali — Indonesia", es: "Umalas, Bali — Indonesia" },
@@ -963,8 +1014,8 @@ export const PROPERTIES: Property[] = [
       "Capacité d’accueil (nombre de personnes).",
       "Services inclus et services en supplément avec tarifs.",
       "Conditions de location (caution, durée minimale, acompte).",
-      "Trois photos du dossier Tarita sont nommées « Hatari_76/80/82 » : confirmer qu’elles montrent bien Villa Tarita.",
-      "La photo de la suite à l’étage (« taritaold-13 ») est plus ancienne : à remplacer si possible.",
+      "Photos des chambres complétées avec le dossier Google Drive de Bali Exception (29/10) ; la suite à l’étage utilise désormais les nouvelles photos. Vérifier l’attribution suite par suite.",
+      "Deux photos du dossier Tarita sont nommées « Hatari_80/82 » : confirmer qu’elles montrent bien Villa Tarita (« Hatari_76 » est confirmée : c’est la suite 2).",
       "Avis clients authentiques pour cette villa.",
     ],
   },

@@ -12,6 +12,8 @@ type Props = {
   title: string;
   text?: string;
   facts?: { icon: FactIcon; label: string }[];
+  /** A second row under `facts`, e.g. pool, hammam, gym. */
+  features?: { icon: FactIcon; label: string }[];
   sizes?: string;
   /** Larger title, for the estate and single villas on the home page. */
   large?: boolean;
@@ -26,6 +28,7 @@ export function PropertyCard({
   title,
   text,
   facts = [],
+  features = [],
   sizes = "(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw",
   large = false,
   horizontal = false,
@@ -64,17 +67,32 @@ export function PropertyCard({
       {text && (
         <p className="mt-3 max-w-md text-[0.9375rem] leading-[1.75] text-ink-soft">{text}</p>
       )}
-      {facts.length > 0 && (
-        <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2.5">
-          {facts.map((f) => (
+      {features.length > 0 ? (
+        // Capacity and features together: a two-column grid keeps up to six
+        // facts aligned from card to card instead of wrapping unevenly.
+        <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2.5 md:grid-cols-1 lg:grid-cols-2">
+          {[...facts, ...features].map((f) => (
             <li key={f.label} className="flex items-center gap-2 text-[0.8125rem] text-muted">
-              <span className="text-brass">
+              <span className="shrink-0 text-brass">
                 <FactGlyph name={f.icon} />
               </span>
               {f.label}
             </li>
           ))}
         </ul>
+      ) : (
+        facts.length > 0 && (
+          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2.5">
+            {facts.map((f) => (
+              <li key={f.label} className="flex items-center gap-2 text-[0.8125rem] text-muted">
+                <span className="text-brass">
+                  <FactGlyph name={f.icon} />
+                </span>
+                {f.label}
+              </li>
+            ))}
+          </ul>
+        )
       )}
       </div>
     </article>

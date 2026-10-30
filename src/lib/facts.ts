@@ -14,3 +14,22 @@ export function factsOf(p: Property, locale: Locale): { icon: FactIcon; label: s
   for (const h of p.highlights) out.push({ icon: h.icon, label: h.label[locale] });
   return out;
 }
+
+type CardFact = { icon: FactIcon; label: string };
+
+/**
+ * For the house cards: two short rows that line up from card to card —
+ * capacity (guests, bedrooms, bathrooms), then the first three highlights.
+ */
+export function cardFactsOf(p: Property, locale: Locale): { facts: CardFact[]; features: CardFact[] } {
+  const s = t(locale).spec;
+  const c = p.capacity;
+  const capacity: CardFact[] = [];
+  if (c.guests) capacity.push({ icon: "guests", label: s.people(c.guests) });
+  if (c.bedrooms) capacity.push({ icon: "bed", label: s.bedrooms(c.bedrooms) });
+  if (c.bathrooms) capacity.push({ icon: "bath", label: s.bathrooms(c.bathrooms) });
+  const features = p.highlights
+    .slice(0, 3)
+    .map((h) => ({ icon: h.icon, label: (h.short ?? h.label)[locale] }));
+  return { facts: capacity, features };
+}

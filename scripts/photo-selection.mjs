@@ -17,6 +17,9 @@ const INAIA = "wetransfer_villa-inaia_2026-10-27_1448";
 const HATARI = "wetransfer_villa-hatari_2026-10-27_1331";
 const TARITA = "wetransfer_villa-tarita_2026-10-27_1258";
 const COCON = "wetransfer_cocon-des-sables_2026-10-28_0906";
+// Bedroom photos sent by the Bali management (Google Drive, 2026-10-29).
+const HATARI_DRIVE = "bali-drive/hatari/Selection";
+const TARITA_DRIVE = "bali-drive/tarita";
 
 const from = (dir, files) => files.map((f) => `${dir}/${f}`);
 
@@ -46,6 +49,7 @@ export const SELECTION = {
 
   perle: from(PERLE, [
     "Etoile Des Sables-82.jpg", // 01 hero: pool under the olive tree
+    "P159_vue_ensemble_V3 2.png", // 02 the whole estate from above
     "Etoile Des Sables-83.jpg",
     "Etoile Des Sables-98.jpg",
     "P131.jpg",
@@ -74,17 +78,18 @@ export const SELECTION = {
     "P120.jpg",
     "P24.jpg",
     "Etoile Des Sables-68.jpg",
-    "P127.jpg", // 30 bedroom
-    "P39.jpg", // 31 bedroom
-    "P42.jpg", // 32 bedroom
-    "P47.jpg",
-    "P57.jpg", // 34 bedroom
-    "P79.jpg", // 35 bedroom
-    "P81.jpg", // 36 bedroom
-    "P93.jpg",
-    "P56 copie.jpg",
+    // Bedrooms, as named by the owner (sent 2026-10-30, second delivery).
+    // Only these: other bedroom shots are left out on purpose.
+    "P81.jpg", // 31 chambre 1
+    "P127.jpg", // 32 chambre 1
+    "P57.jpg", // 33 chambre 2
+    "P56 copie.jpg", // 34 chambre 2
+    "P79.jpg", // 35 chambre 3
+    "P91 copie.jpg", // 36 chambre 3
+    "P47.jpg", // 37 chambre 4
+    "P39.jpg", // 38 chambre 5
+    "P42.jpg", // 39 chambre 6
     "P26 copie.jpg",
-    "P91 copie.jpg",
     "Etoile Des Sables-18.jpg",
     "Etoile Des Sables-22.jpg",
     "Etoile Des Sables-35.jpg",
@@ -194,55 +199,73 @@ export const SELECTION = {
     "_DSF5363.jpg",
     "_DSF5811.jpg",
     "_DSF5614.jpg",
-    "_DSF5590.jpg", // 15 bedroom
-    "_DSF5779.jpg", // 16 bedroom
-    "_DSF6092.jpg", // 17 bedroom
-    "_DSF6129.jpg",
-    "_DSF6169.jpg", // 19 bedroom
-    "_DSF6670.jpg", // 20 bedroom
+    // Bedrooms: only the owner's "bed 1…4" (sent 2026-10-30, second delivery).
+    "_DSF5590.jpg", // 15 chambre 1
+    "_DSF5779.jpg", // 16 chambre 2
+    "_DSF6169.jpg", // 17 chambre 3
+    "_DSF6092.jpg", // 18 chambre 3
+    "_DSF6670.jpg", // 19 chambre 4
     "_DSF5674.jpg",
     "_DSF6049.jpg",
     "_DSF6715.jpg",
     "_DSF6747.jpg",
   ]),
 
-  hatari: from(HATARI, [
-    "Hatari_29HR.jpg", // 01 hero
-    "Hatari_43HR.jpg",
-    "Hatari_47HR.jpg",
-    "Hatari_49HR.jpg",
-    "Hatari_51HR.jpg",
-    "Hatari_25HR.jpg",
-    "HatariHR.jpg",
-    "Hatari_56HR.jpg", // 08 bedroom
-    "Hatari_57HR.jpg",
-    "Hatari_62HR.jpg", // 10 bedroom
-    "Hatari_70HR.jpg",
-    "Hatari_73HR.jpg", // 12 bedroom
-    "Hatari_61HR.jpg",
-    "Hatari_66HR.jpg",
-    "Hatari_67HR.jpg",
-  ]),
+  hatari: [
+    ...from(HATARI, [
+      "Hatari_29HR.jpg", // 01 hero
+      "Hatari_43HR.jpg",
+      "Hatari_47HR.jpg",
+      "Hatari_49HR.jpg",
+      "Hatari_51HR.jpg",
+      "Hatari_25HR.jpg",
+      "HatariHR.jpg",
+      "Hatari_56HR.jpg", // 08 bedroom 1
+      "Hatari_57HR.jpg", // 09 bedroom 1
+    ]),
+    `${HATARI_DRIVE}/A8-tv.jpg`, // 10 bedroom 1
+    `${HATARI}/Hatari_62HR.jpg`, // 11 bedroom 2
+    `${HATARI_DRIVE}/A9.jpg`, // 12 bedroom 2
+    `${HATARI_DRIVE}/A10.jpg`, // 13 bedroom 2
+    `${HATARI}/Hatari_70HR.jpg`, // 14 bedroom 3
+    `${HATARI}/Hatari_73HR.jpg`, // 15 bedroom 3
+    `${HATARI_DRIVE}/A11.jpg`, // 16 bedroom 3
+    `${HATARI_DRIVE}/A12.jpg`, // 17 bedroom 3
+    ...from(HATARI, ["Hatari_61HR.jpg", "Hatari_66HR.jpg", "Hatari_67HR.jpg"]),
+  ],
 
-  tarita: from(TARITA, [
-    "Tarita_18HR.jpg", // 01 hero
-    "Tarita_92HR.jpg",
-    "Tarita_84HR.jpg",
-    "Tarita_46HR.jpg",
-    "Tarita_71HR.jpg",
-    "Tarita_76HR.jpg",
-    "Tarita_10HR.jpg",
-    "Tarita_40HR.jpg",
-    "Tarita_2HR.jpg",
-    "Tarita_100HR.jpg", // 10 bedroom
-    "Tarita_103HR.jpg",
-    "Hatari_76HR.jpg", // 12 bedroom
-    "Tarita_112HR.jpg", // 13 bedroom
-    "taritaold-13.jpg", // 14 bedroom
-    "Tarita_106HR.jpg",
-    "Hatari_80HR.jpg",
-    "Hatari_82HR.jpg",
-    "Tarita_58HR.jpg",
-    "Tarita_98HR.jpg",
-  ]),
+  tarita: [
+    ...from(TARITA, [
+      "Tarita_18HR.jpg", // 01 hero
+      "Tarita_92HR.jpg",
+      "Tarita_84HR.jpg",
+      "Tarita_46HR.jpg",
+      "Tarita_71HR.jpg",
+      "Tarita_76HR.jpg",
+      "Tarita_10HR.jpg",
+      "Tarita_40HR.jpg",
+      "Tarita_2HR.jpg",
+      "Tarita_100HR.jpg", // 10 suite 1
+      "Tarita_103HR.jpg", // 11 suite 1
+    ]),
+    `${TARITA_DRIVE}/Bedroom 3/BPS08803-HDR.jpg`, // 12 suite 1
+    `${TARITA_DRIVE}/Bedroom 3/BPS08809-HDR.jpg`, // 13 suite 1
+    `${TARITA}/Hatari_76HR.jpg`, // 14 suite 2
+    `${TARITA_DRIVE}/Bedroom 2/BPS08766-HDR.jpg`, // 15 suite 2
+    `${TARITA_DRIVE}/Bedroom 2/BPS08772-HDR.jpg`, // 16 suite 2
+    `${TARITA}/Tarita_112HR.jpg`, // 17 suite 3
+    `${TARITA_DRIVE}/Bedroom 4/BPS08826-HDR.jpg`, // 18 suite 3
+    `${TARITA_DRIVE}/Bedroom 4/BPS08829-HDR.jpg`, // 19 suite 3
+    // Suite 4 upstairs: the new shoot replaces the older "taritaold-13".
+    `${TARITA_DRIVE}/Bedroom 1/BPS08751-HDR.jpg`, // 20 suite 4
+    `${TARITA_DRIVE}/Bedroom 1/BPS08754-HDR.jpg`, // 21 suite 4
+    `${TARITA_DRIVE}/Bedroom 1/BPS08760-HDR.jpg`, // 22 suite 4
+    ...from(TARITA, [
+      "Tarita_106HR.jpg",
+      "Hatari_80HR.jpg",
+      "Hatari_82HR.jpg",
+      "Tarita_58HR.jpg",
+      "Tarita_98HR.jpg",
+    ]),
+  ],
 };

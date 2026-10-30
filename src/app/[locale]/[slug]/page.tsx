@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -19,11 +20,12 @@ import {
   housesOf,
   photoKeyOf,
   type Estate,
+  type FactIcon,
   type Property,
 } from "@/content/properties";
 import { REVIEWS, formatStay, type Review } from "@/content/reviews";
 import { CONTACTS, LOCALES, type I18n, type Locale } from "@/content/site";
-import { factsOf } from "@/lib/facts";
+import { cardFactsOf, factsOf } from "@/lib/facts";
 import { photoAt, photosOf } from "@/lib/photos";
 import { isLocale, languages, routes } from "@/lib/routes";
 
@@ -97,6 +99,25 @@ function SectionHead({ title, aside }: { title: string; aside?: string }) {
         <p className="text-[0.75rem] tracking-[0.14em] uppercase text-muted">{aside}</p>
       )}
     </div>
+  );
+}
+
+/** The row of icons under the hero: capacity, pool, hammam, gym… */
+function FactStrip({ facts }: { facts: { icon: FactIcon; label: string }[] }) {
+  if (facts.length === 0) return null;
+  return (
+    <section className="border-b border-line bg-bone-deep">
+      <ul className={`${wrap} flex flex-wrap items-center gap-x-9 gap-y-4 py-6`}>
+        {facts.map((f) => (
+          <li key={f.label} className="flex items-center gap-2.5 text-[0.8125rem] text-ink-soft">
+            <span className="text-brass">
+              <FactGlyph name={f.icon} />
+            </span>
+            {f.label}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -289,20 +310,7 @@ function PropertyView({ p, locale }: { p: Property; locale: Locale }) {
         </p>
       </Hero>
 
-      {facts.length > 0 && (
-        <section className="border-b border-line bg-bone-deep">
-          <ul className={`${wrap} flex flex-wrap items-center gap-x-9 gap-y-4 py-6`}>
-            {facts.map((f) => (
-              <li key={f.label} className="flex items-center gap-2.5 text-[0.8125rem] text-ink-soft">
-                <span className="text-brass">
-                  <FactGlyph name={f.icon} />
-                </span>
-                {f.label}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <FactStrip facts={facts} />
 
       <Intro
         paragraphs={p.intro}
@@ -468,6 +476,8 @@ function EstateView({ e, locale }: { e: Estate; locale: Locale }) {
   const houses = housesOf(e.slug);
   const photos = photosOf(e.photoKey);
   const reviews = REVIEWS.filter((r) => houses.some((h) => h.slug === r.property));
+  const feature = e.feature;
+  const featurePhoto = feature && photoAt(e.photoKey, feature.photo);
 
   return (
     <>
@@ -482,6 +492,8 @@ function EstateView({ e, locale }: { e: Estate; locale: Locale }) {
           {e.tagline[locale]}
         </p>
       </Hero>
+
+      <FactStrip facts={e.highlights.map((h) => ({ icon: h.icon, label: h.label[locale] }))} />
 
       <Intro
         paragraphs={e.intro}
@@ -500,13 +512,38 @@ function EstateView({ e, locale }: { e: Estate; locale: Locale }) {
               overline={e.title}
               title={h.title}
               text={h.tagline[locale]}
-              facts={factsOf(h, locale).slice(0, 3)}
+              {...cardFactsOf(h, locale)}
               large
               sizes="(min-width: 768px) 30vw, 92vw"
             />
           ))}
         </div>
       </section>
+
+      {feature && featurePhoto && (
+        <section className={`${wrap} pb-24 sm:pb-32`}>
+          <div className="grid gap-8 border-t border-line pt-8 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-14">
+            <div className="overflow-hidden bg-bone-deep">
+              <Image
+                src={featurePhoto.src}
+                alt={feature.title[locale]}
+                width={featurePhoto.width}
+                height={featurePhoto.height}
+                placeholder="blur"
+                blurDataURL={featurePhoto.blur}
+                sizes="(min-width: 1024px) 55vw, 92vw"
+                quality={60}
+                className="aspect-[3/2] w-full object-cover"
+              />
+            </div>
+            <div>
+              <p className="overline">{d.estate.grounds}</p>
+              <h2 className="display mt-5 text-[clamp(1.8rem,3.6vw,2.6rem)]">{feature.title[locale]}</h2>
+              <p className="mt-6 max-w-lg text-[0.9375rem] leading-[1.85] text-ink-soft">{feature.text[locale]}</p>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="mb-24 bg-bone-deep sm:mb-32">
         <div className={`${wrap} py-20 sm:py-28`}>

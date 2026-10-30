@@ -77,6 +77,13 @@ const paths: Record<FactIcon, React.ReactNode> = {
       <path d="M8 12h8M5 9.5H3v5h2M19 9.5h2v5h-2" />
     </>
   ),
+  court: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="1" />
+      <path d="M12 5v14M3 9h4v6H3M21 9h-4v6h4" />
+      <circle cx="12" cy="12" r="2" />
+    </>
+  ),
   sauna: (
     <>
       <path d="M4 21h16" />

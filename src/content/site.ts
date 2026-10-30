@@ -44,9 +44,9 @@ export type Contact = {
 
 /**
  * One contact per destination: each property sends its enquiries to the team
- * in charge of its destination. Marrakech is final; Megève and Bali are
- * PROVISIONAL and fall back to the historic number and address until their
- * WhatsApp numbers arrive.
+ * in charge of its destination. Marrakech and Bali are final; Megève has its
+ * final number (Boutiq Chalet) but still falls back to the historic email
+ * address until its own arrives.
  */
 export const CONTACTS: Record<DestinationKey, Contact> = {
   marrakech: {
@@ -59,17 +59,18 @@ export const CONTACTS: Record<DestinationKey, Contact> = {
   },
   megeve: {
     label: { fr: "Équipe Megève", en: "Megève team", es: "Equipo de Megève" },
-    phone: "+33663103362",
-    phoneDisplay: "+33 6 63 10 33 62",
+    // Layla, Boutiq Chalet. No email given yet: the historic address stays.
+    phone: "+33761849696",
+    phoneDisplay: "+33 7 61 84 96 96",
     email: "genoyerjulia@gmail.com",
     provisional: true,
   },
   bali: {
     label: { fr: "Équipe Bali", en: "Bali team", es: "Equipo de Bali" },
-    phone: "+33663103362",
-    phoneDisplay: "+33 6 63 10 33 62",
-    email: "genoyerjulia@gmail.com",
-    provisional: true,
+    phone: "+6282339893385",
+    phoneDisplay: "+62 823-3989-3385",
+    email: "info@baliexception.com",
+    provisional: false,
   },
 };
 
