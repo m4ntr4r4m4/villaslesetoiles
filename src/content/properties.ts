@@ -187,9 +187,9 @@ const ESTATE_CONDITIONS_PENDING =
 
 /* Wording shared by the owner's sheets for Perle, Casa (Kasbah) and Inaïa. */
 const COOK: I18n = {
-  fr: "Cuisinière sur place : elle prépare vos repas à la demande, avec un menu unique pour tout le groupe, choisi la veille",
-  en: "Cook on site: meals prepared on request, with a single menu for the whole group, chosen the day before",
-  es: "Cocinera en la casa: prepara sus comidas a petición, con un menú único para todo el grupo, elegido la víspera",
+  fr: "Cuisinière sur place : elle prépare vos repas à la demande (menu payant), avec un menu unique pour tout le groupe, choisi la veille",
+  en: "Cook on site: meals prepared on request (charged per menu), with a single menu for the whole group, chosen the day before",
+  es: "Cocinera en la casa: prepara sus comidas a petición (menú de pago), con un menú único para todo el grupo, elegido la víspera",
 };
 const HOUSEKEEPING: I18n = {
   fr: "Ménage pendant tout le séjour",
@@ -320,6 +320,13 @@ const MASSAGE_MAD: I18n = {
   es: "Masaje en la casa: 500 dírhams (MAD) por hora, con reserva",
 };
 
+/* Meal prices of the Casa des Sables grid, also applied to Cocon des Sables. */
+const CASA_MEALS: I18n = {
+  fr: "Repas préparés par la cuisinière : petit-déjeuner 12 €, déjeuner 22 €, dîner 26 € par personne, à commander la veille",
+  en: "Meals cooked by the cook: breakfast €12, lunch €22, dinner €26 per person, to be ordered the day before",
+  es: "Comidas preparadas por la cocinera: desayuno 12 €, almuerzo 22 €, cena 26 € por persona, a pedir la víspera",
+};
+
 const LINEN_UTILITIES: I18n = {
   fr: "Linge de maison, eau et électricité",
   en: "Household linen, water and electricity",
@@ -440,15 +447,15 @@ export const PROPERTIES: Property[] = [
     },
     locality: { fr: "Marrakech", en: "Marrakech", es: "Marrakech" },
     tagline: {
-      fr: "Une villa contemporaine ethnic chic de 1 100 m² face à l’Atlas, une piscine de 25 m et un hammam.",
+      fr: "Une villa contemporaine ethnique chic de 1 100 m² face à l’Atlas, une piscine de 25 m et un hammam.",
       en: "A 1,100 m² contemporary ethnic-chic villa facing the Atlas, with a 25-metre pool and a hammam.",
       es: "Una villa contemporánea de estilo étnico chic, de 1.100 m² frente al Atlas, con una piscina de 25 m y hammam.",
     },
     intro: [
       {
-        fr: "La grande maison du domaine, dans la Palmeraie : 1 100 m² de lignes contemporaines au milieu d’un jardin clos d’un hectare et demi planté d’oliviers, avec, au loin, les sommets de l’Atlas. L’intérieur, à la décoration contemporaine ethnic chic, est sobre et lumineux — grandes baies vitrées, hauts plafonds, un patio et une cheminée pour les soirées d’hiver.",
-        en: "The main house on the estate, in the Palmeraie: 1,100 m² of contemporary lines in the middle of a walled garden of one and a half hectares planted with olive trees, with the peaks of the Atlas in the distance. Inside, the décor is contemporary ethnic chic, simple and full of light — wide glass doors, high ceilings, a patio and a fireplace for winter evenings.",
-        es: "La gran casa del dominio, en el Palmeral: 1.100 m² de líneas contemporáneas en medio de un jardín cerrado de hectárea y media plantado de olivos, con las cumbres del Atlas a lo lejos. El interior, de decoración contemporánea étnico chic, es sobrio y luminoso: grandes ventanales, techos altos, un patio y una chimenea para las noches de invierno.",
+        fr: "La grande maison du domaine, dans la Palmeraie : 1 100 m² de lignes contemporaines au style ethnique chic, au milieu d’un jardin clos d’un hectare et demi planté d’oliviers, avec, au loin, les sommets de l’Atlas. L’intérieur est sobre et lumineux — grandes baies vitrées, hauts plafonds, un patio et une cheminée pour les soirées d’hiver.",
+        en: "The main house on the estate, in the Palmeraie: 1,100 m² of contemporary lines in an ethnic-chic style, in the middle of a walled garden of one and a half hectares planted with olive trees, with the peaks of the Atlas in the distance. Inside, it is simple and full of light — wide glass doors, high ceilings, a patio and a fireplace for winter evenings.",
+        es: "La gran casa del dominio, en el Palmeral: 1.100 m² de líneas contemporáneas de estilo étnico chic, en medio de un jardín cerrado de hectárea y media plantado de olivos, con las cumbres del Atlas a lo lejos. El interior es sobrio y luminoso: grandes ventanales, techos altos, un patio y una chimenea para las noches de invierno.",
       },
       {
         fr: "Six chambres et sept salles de bain ou salles d’eau ; deux des chambres sont dans un pavillon indépendant de l’autre côté de la piscine, La maison accueille jusqu’à quatorze personnes avec les matelas d’appoint. Une piscine de 25 m, un hammam, une salle de massage et une salle de sport complètent la maison.",
@@ -726,11 +733,7 @@ export const PROPERTIES: Property[] = [
         en: "Pool heating: €50 per day of use, plus 2 to 3 compulsory pre-heating days (depending on the season), charged at €50 per day",
         es: "Climatización de la piscina: 50 € por día de uso, más 2 a 3 días obligatorios de precalentamiento (según la temporada), facturados a 50 € por día",
       },
-      {
-        fr: "Repas préparés par la cuisinière : petit-déjeuner 12 €, déjeuner 22 €, dîner 26 € par personne, à commander la veille",
-        en: "Meals cooked by the cook: breakfast €12, lunch €22, dinner €26 per person, to be ordered the day before",
-        es: "Comidas preparadas por la cocinera: desayuno 12 €, almuerzo 22 €, cena 26 € por persona, a pedir la víspera",
-      },
+      CASA_MEALS,
       MASSAGE_MAD,
     ],
     conditions: [
@@ -822,8 +825,8 @@ export const PROPERTIES: Property[] = [
       { fr: "Bureau face aux oliviers", en: "Desk facing the olive trees", es: "Escritorio frente a los olivos" },
       { fr: "Portail d’entrée commun avec Casa des Sables", en: "Entrance gate shared with Casa des Sables", es: "Portón de entrada compartido con Casa des Sables" },
     ],
-    included: [STAFF],
-    extras: [],
+    included: [STAFF, COOK],
+    extras: [CASA_MEALS],
     conditions: [],
     bedrooms: [
       { name: { fr: "Chambre", en: "Bedroom", es: "Dormitorio" }, photos: [8] },
@@ -834,7 +837,7 @@ export const PROPERTIES: Property[] = [
     pending: [
       "Mis à jour d’après le message du propriétaire : 2 à 4 personnes, environ 50 m², 1 chambre, 1 salle d’eau, salon avec cuisine et canapé-lit 2 places. Taille du lit de la chambre ?",
       "Piscine : la maison a-t-elle la sienne, ou accès à celle d’une autre maison du domaine ?",
-      "Personnel de maison inclus (confirmé par le propriétaire). Autres équipements et services en supplément avec tarifs ?",
+      "Personnel de maison inclus (confirmé par le propriétaire). Cuisinière et prix des repas repris de Casa des Sables (petit-déjeuner 12 €, déjeuner 22 €, dîner 26 €), à la demande du propriétaire. Autres services en supplément ?",
       "Cocon des Sables n’apparaît pas dans la « Grille tarifaire 2026-2027 v2 » : tarifs à fournir.",
       ESTATE_CONDITIONS_PENDING,
       "Avis clients authentiques pour cette maison.",
