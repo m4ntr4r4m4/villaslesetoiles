@@ -22,6 +22,7 @@ import {
   type Estate,
   type FactIcon,
   type Property,
+  type Rates,
 } from "@/content/properties";
 import { REVIEWS, formatStay, type Review } from "@/content/reviews";
 import { CONTACTS, LOCALES, type I18n, type Locale } from "@/content/site";
@@ -139,6 +140,84 @@ function List({ heading, items, locale }: { heading: string; items: I18n[]; loca
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+const PRICE_LOCALE: Record<Locale, string> = { fr: "fr-FR", en: "en-GB", es: "es-ES" };
+
+const euros = (v: number, locale: Locale) =>
+  new Intl.NumberFormat(PRICE_LOCALE[locale], {
+    style: "currency",
+    currency: "EUR",
+    maximumFractionDigits: 0,
+    useGrouping: "always",
+  }).format(v);
+
+/** Nightly rates by season, then the calendar that says which season applies when. */
+function RatesSection({ rates, locale }: { rates: Rates; locale: Locale }) {
+  const d = t(locale).property;
+  const head = "pb-3 text-left text-[0.7rem] font-normal tracking-[0.16em] uppercase text-muted";
+  const cell = "border-t border-line py-3.5 align-top text-[0.875rem] leading-[1.6]";
+  return (
+    <section className={`${wrap} pb-24 sm:pb-32`}>
+      <SectionHead title={d.rates(rates.period)} />
+      <div className="grid gap-14 lg:grid-cols-[1fr_1.25fr] lg:gap-20">
+        <div>
+          <table className="w-full border-collapse">
+            <thead>
+              <tr>
+                <th scope="col" className={head}>{d.rateSeason}</th>
+                <th scope="col" className={`${head} text-right`}>{d.ratePrice}</th>
+                <th scope="col" className={`${head} text-right`}>{d.rateMin}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rates.seasons.map((r) => (
+                <tr key={r.season.fr}>
+                  <th scope="row" className={`${cell} pr-4 text-left font-normal text-ink-soft`}>
+                    {r.season[locale]}
+                  </th>
+                  <td className={`${cell} display pr-4 text-right text-[1.375rem] leading-none whitespace-nowrap`}>
+                    {euros(r.price, locale)}
+                  </td>
+                  <td className={`${cell} text-right whitespace-nowrap text-muted`}>{d.nights(r.minNights)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <ul className="mt-8 space-y-2.5">
+            {rates.notes.map((n) => (
+              <li key={n.fr} className="flex gap-3.5 text-[0.8125rem] leading-[1.7] text-ink-soft">
+                <span aria-hidden className="mt-[0.6em] h-px w-3 shrink-0 bg-brass" />
+                {n[locale]}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 className="display text-[clamp(1.5rem,3vw,2rem)]">{d.rateCalendar}</h3>
+          <table className="mt-6 w-full border-collapse">
+            <thead className="sr-only">
+              <tr>
+                <th scope="col">{d.rateDates}</th>
+                <th scope="col">{d.rateSeason}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rates.calendar.map((c) => (
+                <tr key={c.dates.fr}>
+                  <td className={`${cell} pr-4 text-ink-soft`}>{c.dates[locale]}</td>
+                  <td className={`${cell} text-right`}>
+                    <span className="text-ink">{c.season[locale]}</span>
+                    {c.note && <span className="block text-[0.75rem] text-muted">{c.note[locale]}</span>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </section>
   );
 }
@@ -392,6 +471,8 @@ function PropertyView({ p, locale }: { p: Property; locale: Locale }) {
           />
         </section>
       )}
+
+      {p.rates && <RatesSection rates={p.rates} locale={locale} />}
 
       {[p.amenities, p.included, p.extras, p.conditions].some((x) => x.length) && (
         <section className="mb-24 bg-bone-deep sm:mb-32">

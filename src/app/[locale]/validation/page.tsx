@@ -81,6 +81,19 @@ function propertyRows(p: Property): Row[] {
       { label: "Rubrique", value: sec.heading },
       ...many(sec.heading.fr, sec.items),
     ]),
+    ...(p.rates
+      ? [
+          ...p.rates.seasons.map((r) => ({
+            label: `Tarif ${r.price} € · ${r.minNights} nuits min.`,
+            value: r.season,
+          })),
+          ...p.rates.calendar.flatMap((c) => [
+            { label: `Saison : ${c.season.fr}`, value: c.dates },
+            ...(c.note ? [{ label: "Note de saison", value: c.note }] : []),
+          ]),
+          ...many("Note tarifs", p.rates.notes),
+        ]
+      : []),
     ...p.bedrooms.flatMap((b) => [
       { label: `Chambre (photos ${b.photos.join(", ")})`, value: b.name },
       ...(b.detail ? [{ label: "Literie", value: b.detail }] : []),
@@ -105,7 +118,8 @@ function dictionaryRows(): Row[] {
   const rows: Row[] = [];
   const sample = (fn: unknown, path: string[]) => {
     const f = fn as (...a: unknown[]) => string;
-    const numeric = path[0] === "spec" || ["counter", "showAll"].includes(path.at(-1)!);
+    const numeric = path[0] === "spec" || ["counter", "showAll", "nights"].includes(path.at(-1)!);
+    if (path.at(-1) === "rates") return f("2026/2027");
     return numeric ? f(6, 12) : f("[Nom]", "[Lieu]");
   };
   const walk = (node: Record<string, unknown>, path: string[]) => {

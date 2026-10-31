@@ -24,6 +24,15 @@ export type Fact = {
 
 export type Section = { heading: I18n; items: I18n[] };
 
+/** Prices are in euros, per night, for the whole house. */
+export type Rates = {
+  /** e.g. "2026/2027". */
+  period: string;
+  seasons: { season: I18n; price: number; minNights: number }[];
+  calendar: { dates: I18n; season: I18n; note?: I18n }[];
+  notes: I18n[];
+};
+
 export type Location = {
   /** Shown under the map, e.g. "La Palmeraie, Marrakech". */
   label: I18n;
@@ -106,6 +115,8 @@ export type Property = {
   conditions: I18n[];
   /** Any further block, e.g. bed sizes. */
   more?: Section[];
+  /** Nightly rates by season, from the owner's price grid. */
+  rates?: Rates;
   bedrooms: Bedroom[];
   location: Location;
   /** Key into PHOTOS; falls back to the estate's photos when absent. */
@@ -190,11 +201,6 @@ const STAFF: I18n = {
   en: "House staff included throughout your stay",
   es: "Personal de servicio incluido durante toda la estancia",
 };
-const POOL_HEATING: I18n = {
-  fr: "Chauffage de la piscine, sur demande",
-  en: "Pool heating, on request",
-  es: "Climatización de la piscina, a petición",
-};
 const SHARED_COURT: I18n = {
   fr: "Terrain multisport (pickleball, basket, mini-foot, volley), partagé avec les maisons du domaine",
   en: "Multi-sport court (pickleball, basketball, five-a-side football, volleyball), shared with the estate’s houses",
@@ -208,6 +214,118 @@ const NO_EVENTS: I18n = {
 const NO_PETS: I18n = { fr: "Animaux non admis", en: "No pets", es: "No se admiten animales" };
 const KING_BED: I18n = { fr: "Lit king size", en: "King-size bed", es: "Cama king size" };
 
+/* Seasons of the 2026/2027 price grid, shared by the Marrakech houses. */
+const SEASON = {
+  low: { fr: "Basse saison", en: "Low season", es: "Temporada baja" },
+  mid: { fr: "Moyenne saison", en: "Mid season", es: "Temporada media" },
+  high: { fr: "Haute saison", en: "High season", es: "Temporada alta" },
+  school: { fr: "Vacances scolaires", en: "School holidays", es: "Vacaciones escolares" },
+  christmas: { fr: "Noël", en: "Christmas", es: "Navidad" },
+  newYear: { fr: "Nouvel An", en: "New Year", es: "Año Nuevo" },
+  easter: { fr: "Pâques", en: "Easter", es: "Semana Santa" },
+} satisfies Record<string, I18n>;
+
+const dakarNote = (peak: number): I18n => ({
+  fr: `Période du Dakar, du 20 au 26 janvier : + 15 à + ${peak} %`,
+  en: `Dakar week, 20–26 January: +15 to +${peak}%`,
+  es: `Semana del Dakar, del 20 al 26 de enero: + 15 a + ${peak} %`,
+});
+
+/** Surcharge on the nights of the Dakar week; `peak` applies to 22–24 January. */
+const dakarSurcharge = (peak: number): I18n => ({
+  fr: `Période du Dakar (20 au 26 janvier 2027) : + 15 % les nuits du 20, 21, 25 et 26 janvier, + ${peak} % les nuits du 22, 23 et 24 janvier.`,
+  en: `Dakar week (20–26 January 2027): +15% on the nights of 20, 21, 25 and 26 January, +${peak}% on the nights of 22, 23 and 24 January.`,
+  es: `Semana del Dakar (20 – 26 de enero de 2027): + 15 % las noches del 20, 21, 25 y 26 de enero, + ${peak} % las noches del 22, 23 y 24 de enero.`,
+});
+
+const BREAKFAST: I18n = { fr: "Petit-déjeuner", en: "Breakfast", es: "Desayuno" };
+const ON_SEASON_MIN: I18n = {
+  fr: "Séjour minimum selon la saison : de 3 à 7 nuits (voir les tarifs)",
+  en: "Minimum stay by season: 3 to 7 nights (see rates)",
+  es: "Estancia mínima según la temporada: de 3 a 7 noches (ver tarifas)",
+};
+
+/** The 2026/2027 season calendar (nights). `dakarPeak` adds the Dakar-week surcharge note. */
+const calendar2026 = (dakarPeak?: number): Rates["calendar"] => [
+  { dates: { fr: "2 – 30 novembre 2026", en: "2–30 November 2026", es: "2 – 30 de noviembre de 2026" }, season: SEASON.mid },
+  { dates: { fr: "1er – 18 décembre 2026", en: "1–18 December 2026", es: "1 – 18 de diciembre de 2026" }, season: SEASON.high },
+  { dates: { fr: "19 – 25 décembre 2026", en: "19–25 December 2026", es: "19 – 25 de diciembre de 2026" }, season: SEASON.christmas },
+  {
+    dates: { fr: "26 décembre 2026 – 3 janvier 2027", en: "26 December 2026 – 3 January 2027", es: "26 de diciembre de 2026 – 3 de enero de 2027" },
+    season: SEASON.newYear,
+  },
+  {
+    dates: { fr: "4 janvier – 5 février 2027", en: "4 January – 5 February 2027", es: "4 de enero – 5 de febrero de 2027" },
+    season: SEASON.mid,
+    ...(dakarPeak ? { note: dakarNote(dakarPeak) } : {}),
+  },
+  {
+    dates: { fr: "6 février – 7 mars 2027", en: "6 February – 7 March 2027", es: "6 de febrero – 7 de marzo de 2027" },
+    season: SEASON.school,
+    note: { fr: "Vacances d’hiver", en: "Winter holidays", es: "Vacaciones de invierno" },
+  },
+  { dates: { fr: "8 – 26 mars 2027", en: "8–26 March 2027", es: "8 – 26 de marzo de 2027" }, season: SEASON.high },
+  {
+    dates: { fr: "27 mars – 2 avril 2027", en: "27 March – 2 April 2027", es: "27 de marzo – 2 de abril de 2027" },
+    season: SEASON.easter,
+    note: { fr: "Pâques le 28 mars", en: "Easter Sunday 28 March", es: "Domingo de Pascua el 28 de marzo" },
+  },
+  {
+    dates: { fr: "3 avril – 2 mai 2027", en: "3 April – 2 May 2027", es: "3 de abril – 2 de mayo de 2027" },
+    season: SEASON.school,
+    note: { fr: "Vacances de printemps", en: "Spring holidays", es: "Vacaciones de primavera" },
+  },
+  {
+    dates: { fr: "3 mai – 30 juin 2027", en: "3 May – 30 June 2027", es: "3 de mayo – 30 de junio de 2027" },
+    season: SEASON.mid,
+    note: {
+      fr: "Pont de l’Ascension, du 6 au 9 mai : tarif haute saison",
+      en: "Ascension weekend, 6–9 May: high-season rate",
+      es: "Puente de la Ascensión, del 6 al 9 de mayo: tarifa de temporada alta",
+    },
+  },
+  { dates: { fr: "1er juillet – 31 août 2027", en: "1 July – 31 August 2027", es: "1 de julio – 31 de agosto de 2027" }, season: SEASON.low },
+  {
+    dates: { fr: "1er septembre – 15 octobre 2027", en: "1 September – 15 October 2027", es: "1 de septiembre – 15 de octubre de 2027" },
+    season: SEASON.mid,
+  },
+];
+
+/** Six seasons in grid order; Christmas and New Year require 7 nights. */
+const seasons = (
+  low: number,
+  mid: number,
+  high: number,
+  school: number,
+  christmas: number,
+  newYear: number,
+): Rates["seasons"] => [
+  { season: SEASON.low, price: low, minNights: 3 },
+  { season: SEASON.mid, price: mid, minNights: 3 },
+  { season: SEASON.high, price: high, minNights: 4 },
+  { season: SEASON.school, price: school, minNights: 4 },
+  { season: SEASON.christmas, price: christmas, minNights: 7 },
+  { season: SEASON.newYear, price: newYear, minNights: 7 },
+];
+
+const RATES_NOTE: I18n = {
+  fr: "Prix par nuit, pour la maison entière.",
+  en: "Prices per night, for the whole house.",
+  es: "Precios por noche, para la casa entera.",
+};
+
+const MASSAGE_MAD: I18n = {
+  fr: "Massage à la maison : 500 dirhams (MAD) de l’heure, sur réservation",
+  en: "Massage at the house: 500 dirhams (MAD) per hour, on booking",
+  es: "Masaje en la casa: 500 dírhams (MAD) por hora, con reserva",
+};
+
+const LINEN_UTILITIES: I18n = {
+  fr: "Linge de maison, eau et électricité",
+  en: "Household linen, water and electricity",
+  es: "Ropa de casa, agua y electricidad",
+};
+
 export const ESTATES: Estate[] = [
   {
     slug: "domaine-etoile-des-sables-marrakech",
@@ -215,9 +333,9 @@ export const ESTATES: Estate[] = [
     title: "Domaine Étoile des Sables",
     kind: { fr: "Domaine", en: "Estate", es: "Dominio" },
     tagline: {
-      fr: "Trois maisons indépendantes sur un domaine d’environ deux hectares.",
-      en: "Three independent houses on an estate of about two hectares.",
-      es: "Tres casas independientes en un dominio de unas dos hectáreas.",
+      fr: "Une adresse d’exception au cœur de la Palmeraie, à quelques minutes du centre de Marrakech. Trois maisons indépendantes sur un domaine d’environ deux hectares.",
+      en: "An exceptional address in the heart of the Palmeraie, a few minutes from the centre of Marrakech. Three independent houses on an estate of about two hectares.",
+      es: "Una dirección excepcional en el corazón del Palmeral, a pocos minutos del centro de Marrakech. Tres casas independientes en un dominio de unas dos hectáreas.",
     },
     intro: [
       {
@@ -421,27 +539,34 @@ export const PROPERTIES: Property[] = [
         en: "Grocery shopping is arranged with the staff; food and drinks are at your expense",
         es: "La compra se organiza con el personal; la comida y la bebida corren a su cargo",
       },
+      BREAKFAST,
       { fr: "Linge de maison, serviettes de bain et de piscine", en: "Bed linen, bath and pool towels", es: "Ropa de cama, toallas de baño y de piscina" },
+      { fr: "Eau et électricité", en: "Water and electricity", es: "Agua y electricidad" },
       { fr: "Produits d’accueil (shampoing, gel douche, savon)", en: "Toiletries (shampoo, shower gel, soap)", es: "Artículos de aseo (champú, gel, jabón)" },
       { fr: "Lit bébé jusqu’à 3 ans", en: "Baby cot up to 3 years old", es: "Cuna hasta 3 años" },
     ],
     extras: [
-      POOL_HEATING,
       {
-        fr: "Hammam, à volonté : 250 € par semaine",
-        en: "Hammam, unlimited use: €250 per week",
-        es: "Hammam, uso ilimitado: 250 € por semana",
+        fr: "Chauffage de la piscine : 100 € par jour d’utilisation, plus 2 à 3 jours de préchauffe obligatoires (selon la saison), facturés 100 € par jour",
+        en: "Pool heating: €100 per day of use, plus 2 to 3 compulsory pre-heating days (depending on the season), charged at €100 per day",
+        es: "Climatización de la piscina: 100 € por día de uso, más 2 a 3 días obligatorios de precalentamiento (según la temporada), facturados a 100 € por día",
+      },
+      {
+        fr: "Hammam : 50 € par jour d’utilisation, plus 1 jour de préchauffe obligatoire, facturé 50 €",
+        en: "Hammam: €50 per day of use, plus 1 compulsory pre-heating day, charged at €50",
+        es: "Hammam: 50 € por día de uso, más 1 día obligatorio de precalentamiento, facturado a 50 €",
+      },
+      {
+        fr: "Repas préparés par la cuisinière : déjeuner 30 €, dîner 40 € par personne ; menu unique pour le groupe, à communiquer 24 h à l’avance",
+        en: "Meals cooked by the cook: lunch €30, dinner €40 per person; one menu for the whole group, to be chosen 24 hours ahead",
+        es: "Comidas preparadas por la cocinera: almuerzo 30 €, cena 40 € por persona; menú único para el grupo, a indicar con 24 h de antelación",
       },
       {
         fr: "Au-delà de 12 personnes (14 au maximum, avec matelas d’appoint) : 300 € par semaine",
         en: "Over 12 guests (14 maximum, with extra mattresses): €300 per week",
         es: "Más de 12 personas (14 como máximo, con colchones supletorios): 300 € por semana",
       },
-      {
-        fr: "Massages, soins du corps et du visage : selon les prestations",
-        en: "Massages, body and facial treatments: priced per treatment",
-        es: "Masajes, tratamientos corporales y faciales: según el servicio",
-      },
+      MASSAGE_MAD,
       {
         fr: "Chauffeur ou taxi pendant le séjour, sur demande auprès de l’équipe",
         en: "Driver or taxi during your stay, on request from the team",
@@ -449,7 +574,8 @@ export const PROPERTIES: Property[] = [
       },
     ],
     conditions: [
-      { fr: "Séjour de 3 nuits minimum", en: "3-night minimum stay", es: "Estancia mínima de 3 noches" },
+      ON_SEASON_MIN,
+      { fr: "Réduction de 10 % pour un séjour d’une semaine", en: "10% off for a one-week stay", es: "10 % de descuento por una estancia de una semana" },
       { fr: "Caution de 3 000 €, restituée en fin de séjour", en: "€3,000 deposit, returned at the end of the stay", es: "Fianza de 3.000 €, devuelta al final de la estancia" },
       {
         fr: "Acompte de 30 % à la réservation, non remboursable en cas d’annulation",
@@ -457,6 +583,11 @@ export const PROPERTIES: Property[] = [
         es: "Anticipo del 30 % al reservar, no reembolsable en caso de cancelación",
       },
       { fr: "Solde 4 semaines avant l’arrivée", en: "Balance due 4 weeks before arrival", es: "Saldo 4 semanas antes de la llegada" },
+      {
+        fr: "Les services en supplément sont à réserver avant le séjour, pour garantir la disponibilité de l’équipe",
+        en: "Extra services should be booked before your stay, so the team can be available",
+        es: "Los servicios con suplemento se reservan antes de la estancia, para garantizar la disponibilidad del equipo",
+      },
       {
         fr: "Certaines pièces sont réservées à l’usage des propriétaires et restent fermées",
         en: "Some rooms are kept for the owners’ use and remain locked",
@@ -487,6 +618,19 @@ export const PROPERTIES: Property[] = [
         ],
       },
     ],
+    rates: {
+      period: "2026/2027",
+      seasons: seasons(1800, 2100, 2500, 2500, 3000, 3000),
+      calendar: calendar2026(),
+      notes: [
+        RATES_NOTE,
+        {
+          fr: "Pâques : 3 000 € la nuit, sur la base d’une semaine.",
+          en: "Easter: €3,000 per night, based on a one-week stay.",
+          es: "Semana Santa: 3.000 € por noche, sobre la base de una semana.",
+        },
+      ],
+    },
     bedrooms: [
       { name: { fr: "Chambre 1", en: "Bedroom 1", es: "Dormitorio 1" }, photos: [31, 32] },
       { name: { fr: "Chambre 2", en: "Bedroom 2", es: "Dormitorio 2" }, photos: [33, 34] },
@@ -510,7 +654,8 @@ export const PROPERTIES: Property[] = [
       "La fiche indique six chambres « avec lit king size » ; l’ancien site détaillait 2 lits 90 × 200 et 1 lit 160 × 200 dans la maison principale (rubrique « Couchages ») : confirmer la literie.",
       "Salle de sport : la fiche n’en dit pas plus ; l’équipement listé (cardio, musculation, haltères 5-30 kg, sac de frappe) est décrit d’après les photos 52-53 — à confirmer.",
       "La piscine intérieure a été supprimée (une salle de sport la remplace) : retirée du site. La vue sur l’Atlas, reprise de l’ancien site, reste à confirmer.",
-      "Tarif du chauffage de la piscine ; tarif du hammam (250 €/semaine, ancien site) à confirmer.",
+      "Tarifs, suppléments (chauffage piscine, hammam, massages, repas), réduction semaine et conditions mis à jour d’après la « Grille tarifaire 2026-2027 v2 ». Le supplément de 300 €/semaine au-delà de 12 personnes ne figure pas dans la grille : le garder ?",
+      "Arrivée et départ : heures non indiquées dans la grille (Casa 16h-11h, Inaïa 15h-11h).",
       "Photos des chambres attribuées d’après les fichiers « chambre 1 - 1 » à « chambre 6 » envoyés le 30/10 (2 photos pour les chambres 1 et 2, 1 pour les chambres 3 à 6 ; la 2e photo de la chambre 3 a été retirée). Seules ces photos sont utilisées pour les chambres.",
       "Les photos « fire1/2/3 » (cheminée retouchée) n’ont pas été publiées : à confirmer.",
     ],
@@ -574,9 +719,41 @@ export const PROPERTIES: Property[] = [
       { fr: "Parking gratuit sur place", en: "Free parking on site", es: "Aparcamiento gratuito en la casa" },
       { fr: "Portail d’entrée commun avec Cocon des Sables", en: "Entrance gate shared with Cocon des Sables", es: "Portón de entrada compartido con Cocon des Sables" },
     ],
-    included: [STAFF, COOK, HOUSEKEEPING],
-    extras: [POOL_HEATING],
-    conditions: [NO_EVENTS, NO_PETS],
+    included: [STAFF, COOK, HOUSEKEEPING, LINEN_UTILITIES],
+    extras: [
+      {
+        fr: "Chauffage de la piscine : 50 € par jour d’utilisation, plus 2 à 3 jours de préchauffe obligatoires (selon la saison), facturés 50 € par jour",
+        en: "Pool heating: €50 per day of use, plus 2 to 3 compulsory pre-heating days (depending on the season), charged at €50 per day",
+        es: "Climatización de la piscina: 50 € por día de uso, más 2 a 3 días obligatorios de precalentamiento (según la temporada), facturados a 50 € por día",
+      },
+      {
+        fr: "Repas préparés par la cuisinière : petit-déjeuner 12 €, déjeuner 22 €, dîner 26 € par personne, à commander la veille",
+        en: "Meals cooked by the cook: breakfast €12, lunch €22, dinner €26 per person, to be ordered the day before",
+        es: "Comidas preparadas por la cocinera: desayuno 12 €, almuerzo 22 €, cena 26 € por persona, a pedir la víspera",
+      },
+      MASSAGE_MAD,
+    ],
+    conditions: [
+      ON_SEASON_MIN,
+      { fr: "Caution de 2 000 €", en: "€2,000 deposit", es: "Fianza de 2.000 €" },
+      { fr: "Arrivée à partir de 16 h, départ avant 11 h", en: "Check-in from 4 pm, check-out by 11 am", es: "Llegada a partir de las 16:00, salida antes de las 11:00" },
+      NO_EVENTS,
+      NO_PETS,
+    ],
+    rates: {
+      period: "2026/2027",
+      seasons: seasons(500, 600, 800, 800, 900, 1000),
+      calendar: calendar2026(20),
+      notes: [
+        RATES_NOTE,
+        {
+          fr: "Pâques : tarif des vacances scolaires (800 € la nuit).",
+          en: "Easter: school-holiday rate (€800 per night).",
+          es: "Semana Santa: tarifa de vacaciones escolares (800 € por noche).",
+        },
+        dakarSurcharge(20),
+      ],
+    },
     bedrooms: [
       { name: { fr: "Chambre 1", en: "Bedroom 1", es: "Dormitorio 1" }, detail: KING_BED, photos: [15] },
       { name: { fr: "Chambre 2", en: "Bedroom 2", es: "Dormitorio 2" }, detail: KING_BED, photos: [16] },
@@ -595,8 +772,8 @@ export const PROPERTIES: Property[] = [
       "Coin bar retiré de la cuisine (comme pour Villa Inaïa) : confirmer qu’il n’y en a pas.",
       "Photos de chambres regroupées en 4 chambres (les photos 17, 18 et 20 semblent montrer la même chambre) : confirmer.",
       "Surface de la maison.",
-      "Linge, transfert aéroport, courses : inclus ou non ? Tarif du chauffage de la piscine.",
-      ESTATE_CONDITIONS_PENDING,
+      "Tarifs, suppléments et conditions mis à jour d’après la « Grille tarifaire 2026-2027 v2 ». Acompte et solde (Perle : 30 % puis solde à 4 semaines) : mêmes conditions ?",
+      "Transfert aéroport, courses : inclus ou non ?",
       "Avis clients authentiques pour cette maison.",
     ],
   },
@@ -658,6 +835,7 @@ export const PROPERTIES: Property[] = [
       "Mis à jour d’après le message du propriétaire : 2 à 4 personnes, environ 50 m², 1 chambre, 1 salle d’eau, salon avec cuisine et canapé-lit 2 places. Taille du lit de la chambre ?",
       "Piscine : la maison a-t-elle la sienne, ou accès à celle d’une autre maison du domaine ?",
       "Personnel de maison inclus (confirmé par le propriétaire). Autres équipements et services en supplément avec tarifs ?",
+      "Cocon des Sables n’apparaît pas dans la « Grille tarifaire 2026-2027 v2 » : tarifs à fournir.",
       ESTATE_CONDITIONS_PENDING,
       "Avis clients authentiques pour cette maison.",
     ],
@@ -713,9 +891,45 @@ export const PROPERTIES: Property[] = [
       { fr: "Wi-Fi fibre", en: "Fibre Wi-Fi", es: "Wi-Fi de fibra" },
       { fr: "Parking privé sur place", en: "Private parking on site", es: "Aparcamiento privado en la villa" },
     ],
-    included: [STAFF, COOK, HOUSEKEEPING],
-    extras: [POOL_HEATING],
-    conditions: [NO_EVENTS, NO_PETS],
+    included: [STAFF, COOK, BREAKFAST, HOUSEKEEPING],
+    extras: [
+      {
+        fr: "Chauffage de la piscine, de novembre à mars : 50 € par jour d’utilisation, plus 3 jours de préchauffe obligatoires, facturés 50 € par jour",
+        en: "Pool heating, November to March: €50 per day of use, plus 3 compulsory pre-heating days, charged at €50 per day",
+        es: "Climatización de la piscina, de noviembre a marzo: 50 € por día de uso, más 3 días obligatorios de precalentamiento, facturados a 50 € por día",
+      },
+      {
+        fr: "Repas préparés par la cuisinière, sur demande : déjeuner 30 €, dîner 35 € par personne, moitié prix pour les enfants de moins de 10 ans ; menu unique pour le groupe, à commander 24 h à l’avance",
+        en: "Meals cooked by the cook, on request: lunch €30, dinner €35 per person, half price for children under 10; one menu for the whole group, to be ordered 24 hours ahead",
+        es: "Comidas preparadas por la cocinera, a petición: almuerzo 30 €, cena 35 € por persona, mitad de precio para niños menores de 10 años; menú único para el grupo, a pedir con 24 h de antelación",
+      },
+    ],
+    conditions: [
+      ON_SEASON_MIN,
+      { fr: "Caution de 3 000 €", en: "€3,000 deposit", es: "Fianza de 3.000 €" },
+      { fr: "Arrivée à partir de 15 h, départ avant 11 h", en: "Check-in from 3 pm, check-out by 11 am", es: "Llegada a partir de las 15:00, salida antes de las 11:00" },
+      {
+        fr: "Arrivée anticipée en matinée : 50 % du prix d’une nuit",
+        en: "Early morning check-in: 50% of one night’s rate",
+        es: "Llegada anticipada por la mañana: 50 % del precio de una noche",
+      },
+      NO_EVENTS,
+      NO_PETS,
+    ],
+    rates: {
+      period: "2026/2027",
+      seasons: seasons(600, 750, 900, 980, 1000, 1300),
+      calendar: calendar2026(30),
+      notes: [
+        RATES_NOTE,
+        {
+          fr: "Pâques : tarif des vacances scolaires (980 € la nuit).",
+          en: "Easter: school-holiday rate (€980 per night).",
+          es: "Semana Santa: tarifa de vacaciones escolares (980 € por noche).",
+        },
+        dakarSurcharge(30),
+      ],
+    },
     bedrooms: [
       { name: { fr: "Suite 1", en: "Suite 1", es: "Suite 1" }, detail: KING_BED, photos: [17] },
       { name: { fr: "Suite 2", en: "Suite 2", es: "Suite 2" }, detail: KING_BED, photos: [18] },
@@ -740,8 +954,8 @@ export const PROPERTIES: Property[] = [
       "Mis à jour d’après la fiche « Inaïa – Générale » : 5 suites, 5 salles de bain, 10 voyageurs.",
       "Indiquer quelle photo montre la suite principale (baignoire îlot, photo 28) et la suite avec terrasse (photo 29) pour les nommer.",
       "Surface de la villa.",
-      "Linge, transfert aéroport, courses : inclus ou non ? Tarif du chauffage de la piscine.",
-      "Conditions de location (caution, durée minimale, acompte).",
+      "Tarifs, suppléments et conditions mis à jour d’après la « Grille tarifaire 2026-2027 v2 » (petit-déjeuner inclus). Linge de maison inclus ? Acompte et solde ?",
+      "Transfert aéroport, courses : inclus ou non ?",
       "Position exacte à afficher sur la carte.",
       "Avis clients authentiques pour cette villa.",
     ],
