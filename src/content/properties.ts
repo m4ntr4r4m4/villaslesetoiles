@@ -89,6 +89,8 @@ export type Property = {
   estate?: string;
   /** Slug of the adjoining villa (Bali). */
   adjoining?: string;
+  /** Direct booking page run by the local team, when there is one. */
+  bookingUrl?: string;
   /** Full display name, e.g. "Villa Hatari". */
   title: string;
   kind: I18n;
@@ -183,15 +185,20 @@ const HOUSEKEEPING: I18n = {
   en: "Housekeeping throughout your stay",
   es: "Limpieza durante toda la estancia",
 };
+const STAFF: I18n = {
+  fr: "Personnel de maison inclus pendant tout le séjour",
+  en: "House staff included throughout your stay",
+  es: "Personal de servicio incluido durante toda la estancia",
+};
 const POOL_HEATING: I18n = {
   fr: "Chauffage de la piscine, sur demande",
   en: "Pool heating, on request",
   es: "Climatización de la piscina, a petición",
 };
 const SHARED_COURT: I18n = {
-  fr: "Terrain multisport avec pickleball, partagé avec les maisons du domaine",
-  en: "Multi-sport court with pickleball, shared with the estate’s houses",
-  es: "Pista multideporte con pickleball, compartida con las casas del dominio",
+  fr: "Terrain multisport (pickleball, basket, mini-foot, volley), partagé avec les maisons du domaine",
+  en: "Multi-sport court (pickleball, basketball, five-a-side football, volleyball), shared with the estate’s houses",
+  es: "Pista multideporte (pickleball, baloncesto, minifútbol, voleibol), compartida con las casas del dominio",
 };
 const NO_EVENTS: I18n = {
   fr: "Fêtes et événements non autorisés",
@@ -219,9 +226,9 @@ export const ESTATES: Estate[] = [
         es: "En el Palmeral de Marrakech, el dominio Étoile des Sables se extiende sobre casi dos hectáreas de olivos, césped y jardines secos. Reúne tres casas: Perle des Sables, Casa des Sables y Cocon des Sables.",
       },
       {
-        fr: "Chaque maison est indépendante, avec son propre accès, et se loue séparément.",
-        en: "Each house is independent, with its own access, and is rented separately.",
-        es: "Cada casa es independiente, con su propio acceso, y se alquila por separado.",
+        fr: "Chaque maison est indépendante et se loue séparément. Perle des Sables a son propre accès ; Casa des Sables et Cocon des Sables partagent un portail d’entrée.",
+        en: "Each house is independent and is rented separately. Perle des Sables has its own access; Casa des Sables and Cocon des Sables share an entrance gate.",
+        es: "Cada casa es independiente y se alquila por separado. Perle des Sables tiene su propio acceso; Casa des Sables y Cocon des Sables comparten un portón de entrada.",
       },
       {
         fr: "Parce qu’elles partagent le même domaine, elles peuvent aussi se louer ensemble : une solution idéale pour les familles ou les groupes d’amis qui souhaitent séjourner à proximité les uns des autres, tout en gardant chacun leur intimité.",
@@ -236,37 +243,32 @@ export const ESTATES: Estate[] = [
         es: "Unas 2 hectáreas de jardines y olivar",
       },
       {
-        fr: "Terrain multisport clos : pickleball, basket, partagé par les maisons",
-        en: "Enclosed multi-sport court: pickleball, basketball, shared by the houses",
-        es: "Pista multideporte cerrada: pickleball, baloncesto, compartida por las casas",
+        fr: "Terrain multisport clos : pickleball, basket, mini-foot, volley, partagé par les maisons",
+        en: "Enclosed multi-sport court: pickleball, basketball, five-a-side football, volleyball, shared by the houses",
+        es: "Pista multideporte cerrada: pickleball, baloncesto, minifútbol, voleibol, compartida por las casas",
       },
       {
-        fr: "Trois maisons indépendantes, chacune avec son accès",
-        en: "Three independent houses, each with its own access",
-        es: "Tres casas independientes, cada una con su acceso",
-      },
-      {
-        fr: "Terrain de pétanque",
-        en: "Pétanque court",
-        es: "Pista de petanca",
+        fr: "Trois maisons indépendantes ; Casa et Cocon partagent un portail d’entrée",
+        en: "Three independent houses; Casa and Cocon share an entrance gate",
+        es: "Tres casas independientes; Casa y Cocon comparten un portón de entrada",
       },
     ],
     // Perle: pool, hammam & massages, gym, staff, Atlas view.
-    // Casa: pool, gym, massage room. Cocon: none listed yet.
+    // Casa: pool, gym, massage room, staff. Cocon: staff.
     highlights: [
       { icon: "pool", label: { fr: "Deux piscines privées", en: "Two private pools", es: "Dos piscinas privadas" } },
       { icon: "spa", label: { fr: "Hammam & salles de massage", en: "Hammam & massage rooms", es: "Hammam y salas de masajes" } },
       { icon: "gym", label: { fr: "Deux salles de sport", en: "Two gyms", es: "Dos gimnasios" } },
       { icon: "court", label: { fr: "Terrain multisport", en: "Multi-sport court", es: "Pista multideporte" } },
-      { icon: "staff", label: { fr: "Personnel de maison à Perle des Sables", en: "House staff at Perle des Sables", es: "Personal de servicio en Perle des Sables" } },
+      { icon: "staff", label: { fr: "Personnel de maison dans chaque maison", en: "House staff in every house", es: "Personal de servicio en cada casa" } },
       { icon: "view", label: { fr: "Vue sur l’Atlas", en: "Atlas view", es: "Vistas al Atlas" } },
     ],
     feature: {
       title: { fr: "Le terrain multisport", en: "The multi-sport court", es: "La pista multideporte" },
       text: {
-        fr: "Sur le domaine, un grand terrain clos et grillagé, partagé par les trois maisons : pickleball, basket, et de quoi improviser tous les matchs en famille ou entre amis. Un terrain de pétanque complète les jeux.",
-        en: "On the estate, a large enclosed, netted court shared by the three houses: pickleball, basketball, and room for any game you care to start with family or friends. A pétanque court completes the games.",
-        es: "En el dominio, una gran pista cerrada y con red, compartida por las tres casas: pickleball, baloncesto y espacio para improvisar cualquier partido en familia o entre amigos. Una pista de petanca completa los juegos.",
+        fr: "Sur le domaine, un grand terrain clos et grillagé, partagé par les trois maisons : pickleball, basket, mini-foot, volley, et de quoi improviser tous les matchs en famille ou entre amis.",
+        en: "On the estate, a large enclosed, netted court shared by the three houses: pickleball, basketball, five-a-side football, volleyball, and room for any game you care to start with family or friends.",
+        es: "En el dominio, una gran pista cerrada y con red, compartida por las tres casas: pickleball, baloncesto, minifútbol, voleibol y espacio para improvisar cualquier partido en familia o entre amigos.",
       },
       photo: 17,
     },
@@ -294,8 +296,8 @@ export const ESTATES: Estate[] = [
     hero: 1,
     location: MARRAKECH_PALMERAIE,
     pending: [
-      "Terrain multisport mis en avant (section dédiée + pictogramme) : pickleball d’après la fiche, basket d’après la photo. Autres sports possibles (tennis, foot…) ? Éclairage de nuit ?",
-      "Le terrain multisport avec pickleball partagé est confirmé par les fiches Perle et Kasbah ; le terrain de pétanque reste à confirmer.",
+      "Terrain multisport mis en avant (section dédiée + pictogramme) : pickleball, basket, mini-foot et volley (confirmés par le propriétaire). Éclairage de nuit ?",
+      "Le terrain multisport avec pickleball partagé est confirmé par les fiches Perle et Kasbah ; le terrain de pétanque est propre à Perle des Sables (précisé par le propriétaire).",
       "Palmeraie confirmée par les fiches ; reste la position exacte à afficher sur la carte.",
       "Surface : le cahier des charges indique environ 2 ha pour le domaine, la fiche Perle un « jardin clos d’un hectare et demi » : confirmer les deux chiffres.",
       "Temps de trajet : la fiche Perle indique la Médina à 20-25 min (aéroport 30-35 min), la fiche Kasbah 15 min pour le même domaine : harmoniser.",
@@ -320,20 +322,20 @@ export const PROPERTIES: Property[] = [
     },
     locality: { fr: "Marrakech", en: "Marrakech", es: "Marrakech" },
     tagline: {
-      fr: "Une villa contemporaine de 1 000 m² face à l’Atlas, une piscine de 25 m et un hammam.",
-      en: "A 1,000 m² contemporary villa facing the Atlas, with a 25-metre pool and a hammam.",
-      es: "Una villa contemporánea de 1.000 m² frente al Atlas, con una piscina de 25 m y hammam.",
+      fr: "Une villa contemporaine ethnic chic de 1 100 m² face à l’Atlas, une piscine de 25 m et un hammam.",
+      en: "A 1,100 m² contemporary ethnic-chic villa facing the Atlas, with a 25-metre pool and a hammam.",
+      es: "Una villa contemporánea de estilo étnico chic, de 1.100 m² frente al Atlas, con una piscina de 25 m y hammam.",
     },
     intro: [
       {
-        fr: "La grande maison du domaine, dans la Palmeraie : 1 000 m² de lignes contemporaines au milieu d’un jardin clos d’un hectare et demi planté d’oliviers, avec, au loin, les sommets de l’Atlas. L’intérieur, à la décoration contemporaine et ethnique, est sobre et lumineux — grandes baies vitrées, hauts plafonds, un patio et une cheminée pour les soirées d’hiver.",
-        en: "The main house on the estate, in the Palmeraie: 1,000 m² of contemporary lines in the middle of a walled garden of one and a half hectares planted with olive trees, with the peaks of the Atlas in the distance. Inside, the décor is contemporary and ethnic, simple and full of light — wide glass doors, high ceilings, a patio and a fireplace for winter evenings.",
-        es: "La gran casa del dominio, en el Palmeral: 1.000 m² de líneas contemporáneas en medio de un jardín cerrado de hectárea y media plantado de olivos, con las cumbres del Atlas a lo lejos. El interior, de decoración contemporánea y étnica, es sobrio y luminoso: grandes ventanales, techos altos, un patio y una chimenea para las noches de invierno.",
+        fr: "La grande maison du domaine, dans la Palmeraie : 1 100 m² de lignes contemporaines au milieu d’un jardin clos d’un hectare et demi planté d’oliviers, avec, au loin, les sommets de l’Atlas. L’intérieur, à la décoration contemporaine ethnic chic, est sobre et lumineux — grandes baies vitrées, hauts plafonds, un patio et une cheminée pour les soirées d’hiver.",
+        en: "The main house on the estate, in the Palmeraie: 1,100 m² of contemporary lines in the middle of a walled garden of one and a half hectares planted with olive trees, with the peaks of the Atlas in the distance. Inside, the décor is contemporary ethnic chic, simple and full of light — wide glass doors, high ceilings, a patio and a fireplace for winter evenings.",
+        es: "La gran casa del dominio, en el Palmeral: 1.100 m² de líneas contemporáneas en medio de un jardín cerrado de hectárea y media plantado de olivos, con las cumbres del Atlas a lo lejos. El interior, de decoración contemporánea étnico chic, es sobrio y luminoso: grandes ventanales, techos altos, un patio y una chimenea para las noches de invierno.",
       },
       {
-        fr: "Six chambres avec salle de bain, dont deux dans un pavillon indépendant de l’autre côté de la piscine, accueillent jusqu’à quatorze personnes avec les matelas d’appoint. Une piscine de 25 m, un hammam, une salle de massage et une salle de sport complètent la maison.",
-        en: "Six bedrooms with private bathrooms — two of them in a separate pavilion across the pool — sleep up to fourteen guests with the extra mattresses. A 25-metre pool, a hammam, a massage room and a gym complete the house.",
-        es: "Seis dormitorios con baño, dos de ellos en un pabellón independiente al otro lado de la piscina, acogen hasta catorce personas con los colchones supletorios. Una piscina de 25 m, un hammam, una sala de masajes y un gimnasio completan la casa.",
+        fr: "Six chambres et sept salles de bain ou salles d’eau ; deux des chambres sont dans un pavillon indépendant de l’autre côté de la piscine, La maison accueille jusqu’à quatorze personnes avec les matelas d’appoint. Une piscine de 25 m, un hammam, une salle de massage et une salle de sport complètent la maison.",
+        en: "Six bedrooms and seven bathrooms or shower rooms; two of the bedrooms are in a separate pavilion across the pool. The house sleeps up to fourteen guests with the extra mattresses. A 25-metre pool, a hammam, a massage room and a gym complete the house.",
+        es: "Seis dormitorios y siete baños o aseos con ducha; dos de los dormitorios están en un pabellón independiente al otro lado de la piscina. La casa acoge hasta catorce personas con los colchones supletorios. Una piscina de 25 m, un hammam, una sala de masajes y un gimnasio completan la casa.",
       },
       {
         fr: "Une maison pensée pour se retrouver à plusieurs, en famille, entre amis ou pour une retraite bien-être. Ménage, cuisine, jardin et gardiennage sont assurés par l’équipe sur place pendant tout le séjour.",
@@ -341,7 +343,7 @@ export const PROPERTIES: Property[] = [
         es: "Una casa pensada para reunirse, en familia, entre amigos o para un retiro de bienestar. Limpieza, cocina, jardín y vigilancia corren a cargo del equipo in situ durante toda la estancia.",
       },
     ],
-    capacity: { bedrooms: 6, bathrooms: 6, guests: 14, area: 1000 },
+    capacity: { bedrooms: 6, bathrooms: 7, guests: 14, area: 1100 },
     highlights: [
       {
         icon: "pool",
@@ -391,6 +393,7 @@ export const PROPERTIES: Property[] = [
         en: "Table tennis",
         es: "Ping-pong",
       },
+      { fr: "Terrain de pétanque", en: "Pétanque court", es: "Pista de petanca" },
       {
         fr: "Climatisation réversible, chauffage au sol, cheminées",
         en: "Reversible air conditioning, underfloor heating, fireplaces",
@@ -418,7 +421,6 @@ export const PROPERTIES: Property[] = [
         en: "Grocery shopping is arranged with the staff; food and drinks are at your expense",
         es: "La compra se organiza con el personal; la comida y la bebida corren a su cargo",
       },
-      { fr: "Transfert depuis l’aéroport à l’arrivée", en: "Airport transfer on arrival", es: "Traslado desde el aeropuerto a la llegada" },
       { fr: "Linge de maison, serviettes de bain et de piscine", en: "Bed linen, bath and pool towels", es: "Ropa de cama, toallas de baño y de piscina" },
       { fr: "Produits d’accueil (shampoing, gel douche, savon)", en: "Toiletries (shampoo, shower gel, soap)", es: "Artículos de aseo (champú, gel, jabón)" },
       { fr: "Lit bébé jusqu’à 3 ans", en: "Baby cot up to 3 years old", es: "Cuna hasta 3 años" },
@@ -488,7 +490,7 @@ export const PROPERTIES: Property[] = [
     bedrooms: [
       { name: { fr: "Chambre 1", en: "Bedroom 1", es: "Dormitorio 1" }, photos: [31, 32] },
       { name: { fr: "Chambre 2", en: "Bedroom 2", es: "Dormitorio 2" }, photos: [33, 34] },
-      { name: { fr: "Chambre 3", en: "Bedroom 3", es: "Dormitorio 3" }, photos: [35, 36] },
+      { name: { fr: "Chambre 3", en: "Bedroom 3", es: "Dormitorio 3" }, photos: [35] },
       { name: { fr: "Chambre 4", en: "Bedroom 4", es: "Dormitorio 4" }, photos: [37] },
       { name: { fr: "Chambre 5", en: "Bedroom 5", es: "Dormitorio 5" }, photos: [38] },
       { name: { fr: "Chambre 6", en: "Bedroom 6", es: "Dormitorio 6" }, photos: [39] },
@@ -509,7 +511,7 @@ export const PROPERTIES: Property[] = [
       "Salle de sport : la fiche n’en dit pas plus ; l’équipement listé (cardio, musculation, haltères 5-30 kg, sac de frappe) est décrit d’après les photos 52-53 — à confirmer.",
       "La piscine intérieure a été supprimée (une salle de sport la remplace) : retirée du site. La vue sur l’Atlas, reprise de l’ancien site, reste à confirmer.",
       "Tarif du chauffage de la piscine ; tarif du hammam (250 €/semaine, ancien site) à confirmer.",
-      "Photos des chambres attribuées d’après les fichiers « chambre 1 - 1 » à « chambre 6 » envoyés le 30/10 (2 photos pour les chambres 1 à 3, 1 pour les chambres 4 à 6). Seules ces photos sont utilisées pour les chambres.",
+      "Photos des chambres attribuées d’après les fichiers « chambre 1 - 1 » à « chambre 6 » envoyés le 30/10 (2 photos pour les chambres 1 et 2, 1 pour les chambres 3 à 6 ; la 2e photo de la chambre 3 a été retirée). Seules ces photos sont utilisées pour les chambres.",
       "Les photos « fire1/2/3 » (cheminée retouchée) n’ont pas été publiées : à confirmer.",
     ],
   },
@@ -551,6 +553,7 @@ export const PROPERTIES: Property[] = [
       { icon: "pool", label: { fr: "Piscine privée", en: "Private pool", es: "Piscina privada" } },
       { icon: "gym", label: { fr: "Salle de sport", en: "Gym", es: "Gimnasio" } },
       { icon: "spa", label: { fr: "Salle de massage", en: "Massage room", es: "Sala de masajes" } },
+      { icon: "staff", label: { fr: "Personnel de maison inclus", en: "House staff included", es: "Personal de servicio incluido" } },
     ],
     amenities: [
       {
@@ -569,8 +572,9 @@ export const PROPERTIES: Property[] = [
       { fr: "Climatisation et chauffage", en: "Air conditioning and heating", es: "Aire acondicionado y calefacción" },
       { fr: "Wi-Fi et espace de travail", en: "Wi-Fi and workspace", es: "Wi-Fi y espacio de trabajo" },
       { fr: "Parking gratuit sur place", en: "Free parking on site", es: "Aparcamiento gratuito en la casa" },
+      { fr: "Portail d’entrée commun avec Cocon des Sables", en: "Entrance gate shared with Cocon des Sables", es: "Portón de entrada compartido con Cocon des Sables" },
     ],
-    included: [COOK, HOUSEKEEPING],
+    included: [STAFF, COOK, HOUSEKEEPING],
     extras: [POOL_HEATING],
     conditions: [NO_EVENTS, NO_PETS],
     bedrooms: [
@@ -619,13 +623,15 @@ export const PROPERTIES: Property[] = [
         es: "Más pequeña y recogida, Cocon des Sables es la tercera casa del dominio Étoile des Sables: una casa de una sola planta de unos 50 m², de muros color arena, en un jardín de gramíneas y olivos. Acoge de dos a cuatro personas, con un dormitorio, un baño con ducha y un salón con cocina y sofá cama de dos plazas.",
       },
       {
-        fr: "De grandes baies vitrées ouvrent le séjour sur une terrasse abritée par une voile d’ombrage. Indépendante, avec son propre accès, la maison se loue seule ou avec Perle des Sables et Casa des Sables.",
-        en: "Wide glass doors open the living room onto a terrace sheltered by a shade sail. Independent, with its own access, the house can be rented on its own or together with Perle des Sables and Casa des Sables.",
-        es: "Grandes ventanales abren el salón a una terraza protegida por una vela de sombra. Independiente, con su propio acceso, la casa se alquila sola o junto con Perle des Sables y Casa des Sables.",
+        fr: "De grandes baies vitrées ouvrent le séjour sur une terrasse abritée par une voile d’ombrage. Indépendante, avec un portail d’entrée commun avec Casa des Sables, la maison se loue seule ou avec Perle des Sables et Casa des Sables.",
+        en: "Wide glass doors open the living room onto a terrace sheltered by a shade sail. Independent, sharing an entrance gate with Casa des Sables, the house can be rented on its own or together with Perle des Sables and Casa des Sables.",
+        es: "Grandes ventanales abren el salón a una terraza protegida por una vela de sombra. Independiente, con un portón de entrada compartido con Casa des Sables, la casa se alquila sola o junto con Perle des Sables y Casa des Sables.",
       },
     ],
     capacity: { bedrooms: 1, bathrooms: 1, guests: 4, area: 50 },
-    highlights: [],
+    highlights: [
+      { icon: "staff", label: { fr: "Personnel de maison inclus", en: "House staff included", es: "Personal de servicio incluido" } },
+    ],
     amenities: [
       { fr: "Maison de plain-pied d’environ 50 m²", en: "Single-storey house of about 50 m²", es: "Casa de una sola planta de unos 50 m²" },
       {
@@ -637,8 +643,9 @@ export const PROPERTIES: Property[] = [
       { fr: "Jardin de graminées et d’oliviers", en: "Garden of grasses and olive trees", es: "Jardín de gramíneas y olivos" },
       { fr: "Chambre avec salle d’eau", en: "Bedroom with shower room", es: "Dormitorio con baño" },
       { fr: "Bureau face aux oliviers", en: "Desk facing the olive trees", es: "Escritorio frente a los olivos" },
+      { fr: "Portail d’entrée commun avec Casa des Sables", en: "Entrance gate shared with Casa des Sables", es: "Portón de entrada compartido con Casa des Sables" },
     ],
-    included: [],
+    included: [STAFF],
     extras: [],
     conditions: [],
     bedrooms: [
@@ -650,7 +657,7 @@ export const PROPERTIES: Property[] = [
     pending: [
       "Mis à jour d’après le message du propriétaire : 2 à 4 personnes, environ 50 m², 1 chambre, 1 salle d’eau, salon avec cuisine et canapé-lit 2 places. Taille du lit de la chambre ?",
       "Piscine : la maison a-t-elle la sienne, ou accès à celle d’une autre maison du domaine ?",
-      "Équipements, services inclus (personnel de maison ?) et services en supplément avec tarifs.",
+      "Personnel de maison inclus (confirmé par le propriétaire). Autres équipements et services en supplément avec tarifs ?",
       ESTATE_CONDITIONS_PENDING,
       "Avis clients authentiques pour cette maison.",
     ],
@@ -663,15 +670,15 @@ export const PROPERTIES: Property[] = [
     kind: { fr: "Propriété indépendante", en: "Independent property", es: "Propiedad independiente" },
     locality: { fr: "Golf d’Amelkis, Marrakech", en: "Amelkis golf, Marrakech", es: "Golf de Amelkis, Marrakech" },
     tagline: {
-      fr: "Pierre, bois et lumière, à deux pas du golf d’Amelkis.",
-      en: "Stone, wood and light, a stone’s throw from the Amelkis golf course.",
-      es: "Piedra, madera y luz, a dos pasos del golf de Amelkis.",
+      fr: "Une villa contemporaine au style méditerranéen chic, à deux pas du golf d’Amelkis.",
+      en: "A contemporary villa in a chic Mediterranean style, a stone’s throw from the Amelkis golf course.",
+      es: "Una villa contemporánea de estilo mediterráneo chic, a dos pasos del golf de Amelkis.",
     },
     intro: [
       {
-        fr: "Indépendante du domaine Étoile des Sables, Villa Inaïa est une villa contemporaine aux lignes simples, faite de pierre, de bois et de lumière. Les grands volumes s’ouvrent sur un jardin d’oliviers, d’agaves et de cactus, avec une longue piscine et une pergola pour vivre dehors du matin au soir.",
-        en: "Separate from the Étoile des Sables estate, Villa Inaïa is a contemporary villa with simple lines, made of stone, wood and light. Its generous spaces open onto a garden of olive trees, agaves and cacti, with a long pool and a pergola for living outdoors from morning to night.",
-        es: "Independiente del dominio Étoile des Sables, Villa Inaïa es una villa contemporánea de líneas sencillas, hecha de piedra, madera y luz. Sus amplios volúmenes se abren a un jardín de olivos, agaves y cactus, con una larga piscina y una pérgola para vivir fuera de la mañana a la noche.",
+        fr: "Indépendante du domaine Étoile des Sables, Villa Inaïa est une villa contemporaine au style méditerranéen chic, faite de pierre, de bois et de lumière. Les grands volumes s’ouvrent sur un jardin d’oliviers, d’agaves et de cactus, avec une longue piscine et une pergola pour vivre dehors du matin au soir.",
+        en: "Separate from the Étoile des Sables estate, Villa Inaïa is a contemporary villa in a chic Mediterranean style, made of stone, wood and light. Its generous spaces open onto a garden of olive trees, agaves and cacti, with a long pool and a pergola for living outdoors from morning to night.",
+        es: "Independiente del dominio Étoile des Sables, Villa Inaïa es una villa contemporánea de estilo mediterráneo chic, hecha de piedra, madera y luz. Sus amplios volúmenes se abren a un jardín de olivos, agaves y cactus, con una larga piscina y una pérgola para vivir fuera de la mañana a la noche.",
       },
       {
         fr: "Cinq suites avec lit king size et salle de bain accueillent dix personnes. La suite principale a une baignoire îlot face à la vue, et une suite à l’étage a sa propre terrasse. Un grand salon avec cheminée, un patio intérieur planté, une salle à manger pour dix et une cuisine équipée complètent la maison.",
@@ -688,6 +695,7 @@ export const PROPERTIES: Property[] = [
     highlights: [
       { icon: "golf", label: { fr: "Proche du golf d’Amelkis", en: "Next to Amelkis golf", es: "Junto al golf de Amelkis" } },
       { icon: "pool", label: { fr: "Piscine privée", en: "Private pool", es: "Piscina privada" } },
+      { icon: "staff", label: { fr: "Personnel de maison inclus", en: "House staff included", es: "Personal de servicio incluido" } },
     ],
     amenities: [
       {
@@ -705,12 +713,12 @@ export const PROPERTIES: Property[] = [
       { fr: "Wi-Fi fibre", en: "Fibre Wi-Fi", es: "Wi-Fi de fibra" },
       { fr: "Parking privé sur place", en: "Private parking on site", es: "Aparcamiento privado en la villa" },
     ],
-    included: [COOK, HOUSEKEEPING],
+    included: [STAFF, COOK, HOUSEKEEPING],
     extras: [POOL_HEATING],
     conditions: [NO_EVENTS, NO_PETS],
     bedrooms: [
-      { name: { fr: "Suite 1", en: "Suite 1", es: "Suite 1" }, detail: KING_BED, photos: [17, 22] },
-      { name: { fr: "Suite 2", en: "Suite 2", es: "Suite 2" }, detail: KING_BED, photos: [18, 23] },
+      { name: { fr: "Suite 1", en: "Suite 1", es: "Suite 1" }, detail: KING_BED, photos: [17] },
+      { name: { fr: "Suite 2", en: "Suite 2", es: "Suite 2" }, detail: KING_BED, photos: [18] },
       { name: { fr: "Suite 3", en: "Suite 3", es: "Suite 3" }, detail: KING_BED, photos: [19] },
       { name: { fr: "Suite 4", en: "Suite 4", es: "Suite 4" }, detail: KING_BED, photos: [20] },
       { name: { fr: "Suite 5", en: "Suite 5", es: "Suite 5" }, detail: KING_BED, photos: [21] },
@@ -898,6 +906,7 @@ export const PROPERTIES: Property[] = [
     slug: "villa-hatari-bali",
     destination: "bali",
     adjoining: "villa-tarita-bali",
+    bookingUrl: "https://booking.baliexception.com/rentals/villa-canggu-hatari-404248.html",
     title: "Villa Hatari",
     kind: { fr: "Villa", en: "Villa", es: "Villa" },
     locality: { fr: "Umalas, Bali", en: "Umalas, Bali", es: "Umalas, Bali" },
@@ -957,6 +966,7 @@ export const PROPERTIES: Property[] = [
     slug: "villa-tarita-bali",
     destination: "bali",
     adjoining: "villa-hatari-bali",
+    bookingUrl: "https://booking.baliexception.com/rentals/villa-kerobokan-tarita-404900.html",
     title: "Villa Tarita",
     kind: { fr: "Villa", en: "Villa", es: "Villa" },
     locality: { fr: "Umalas, Bali", en: "Umalas, Bali", es: "Umalas, Bali" },
@@ -997,9 +1007,9 @@ export const PROPERTIES: Property[] = [
     extras: [],
     conditions: [],
     bedrooms: [
-      { name: { fr: "Suite 1", en: "Suite 1", es: "Suite 1" }, photos: [10, 11, 12, 13] },
+      { name: { fr: "Suite 1", en: "Suite 1", es: "Suite 1" }, photos: [17, 18, 19] },
       { name: { fr: "Suite 2", en: "Suite 2", es: "Suite 2" }, photos: [14, 15, 16] },
-      { name: { fr: "Suite 3", en: "Suite 3", es: "Suite 3" }, photos: [17, 18, 19] },
+      { name: { fr: "Suite 3", en: "Suite 3", es: "Suite 3" }, photos: [10, 12, 13] },
       { name: { fr: "Suite 4 — à l’étage", en: "Suite 4 — upstairs", es: "Suite 4 — planta superior" }, photos: [20, 21, 22] },
     ],
     location: {

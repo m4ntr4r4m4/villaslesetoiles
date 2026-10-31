@@ -249,6 +249,7 @@ function Enquire({
               destination={subject.destination}
               message={message}
               subject={`${d.contact.subject} — ${subject.title}`}
+              bookingUrl={"bookingUrl" in subject ? subject.bookingUrl : undefined}
             />
           </div>
         </div>
@@ -350,6 +351,17 @@ function PropertyView({ p, locale }: { p: Property; locale: Locale }) {
                   <Arrow className="transition-transform duration-500 group-hover:translate-x-1" />
                 </Link>
               </div>
+            )}
+            {p.bookingUrl && (
+              <a
+                href={p.bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mt-6 inline-flex items-center gap-3 text-[0.8125rem] tracking-[0.12em] uppercase transition-colors hover:text-brass-deep"
+              >
+                {d.contact.bookOnline}
+                <Arrow className="transition-transform duration-500 group-hover:translate-x-1" />
+              </a>
             )}
           </>
         }

@@ -29,6 +29,8 @@ export type DestinationKey = "marrakech" | "megeve" | "bali";
 export type Contact = {
   /** Who answers, e.g. "Équipe Marrakech". */
   label: I18n;
+  /** The local company behind the team, shown small next to the label. */
+  company?: string;
   /** E.164, no spaces — used to build the wa.me link. */
   phone: string;
   phoneDisplay: string;
@@ -44,9 +46,7 @@ export type Contact = {
 
 /**
  * One contact per destination: each property sends its enquiries to the team
- * in charge of its destination. Marrakech and Bali are final; Megève has its
- * final number (Boutiq Chalet) but still falls back to the historic email
- * address until its own arrives.
+ * in charge of its destination. All three are final.
  */
 export const CONTACTS: Record<DestinationKey, Contact> = {
   marrakech: {
@@ -59,11 +59,12 @@ export const CONTACTS: Record<DestinationKey, Contact> = {
   },
   megeve: {
     label: { fr: "Équipe Megève", en: "Megève team", es: "Equipo de Megève" },
-    // Layla, Boutiq Chalet. No email given yet: the historic address stays.
+    // Layla, Boutiq Chalet.
+    company: "Boutiq Chalets",
     phone: "+33761849696",
     phoneDisplay: "+33 7 61 84 96 96",
-    email: "genoyerjulia@gmail.com",
-    provisional: true,
+    email: "contact@bphg.ch",
+    provisional: false,
   },
   bali: {
     label: { fr: "Équipe Bali", en: "Bali team", es: "Equipo de Bali" },

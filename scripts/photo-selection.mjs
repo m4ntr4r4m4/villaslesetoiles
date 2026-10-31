@@ -85,7 +85,7 @@ export const SELECTION = {
     "P57.jpg", // 33 chambre 2
     "P56 copie.jpg", // 34 chambre 2
     "P79.jpg", // 35 chambre 3
-    "P91 copie.jpg", // 36 chambre 3
+    "P91 copie.jpg", // 36 chambre 3, gallery only
     "P47.jpg", // 37 chambre 4
     "P39.jpg", // 38 chambre 5
     "P42.jpg", // 39 chambre 6
