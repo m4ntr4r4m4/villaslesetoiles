@@ -1,0 +1,12 @@
+# Cloudflare Workers static assets: these files never pass through Next,
+# so next.config.ts headers() does not reach them.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/photos/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload

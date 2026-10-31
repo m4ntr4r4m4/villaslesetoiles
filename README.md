@@ -167,6 +167,28 @@ rm ~/.config/systemd/user/villaslesetoiles.service ~/villaslesetoiles-deploy -rf
 systemctl --user daemon-reload
 ```
 
+## Cloudflare
+
+The site runs on Cloudflare Workers (free plan) through
+[OpenNext](https://opennext.js.org/cloudflare). Config: `wrangler.jsonc`,
+`open-next.config.ts`, and `public/_headers` for the static files.
+
+```bash
+npx wrangler login     # once, opens the browser
+npm run cf:preview     # build, then serve locally in the Workers runtime
+npm run cf:deploy      # build and publish to <name>.workers.dev
+```
+
+- Every page is prerendered; `cf:deploy` uploads the prerendered HTML as static
+  assets, so no R2 bucket or KV namespace is needed and pages fit the free
+  plan's 10 ms CPU limit. Use `cf:preview` / `cf:deploy` rather than plain
+  `wrangler dev` / `wrangler deploy`, which skip that step.
+- `next/image` resizing uses the Cloudflare Images binding (`IMAGES`): 5,000
+  unique transformations a month on the free plan. Removing the binding from
+  `wrangler.jsonc` serves the original 2048 px photos instead.
+- To use villaslesetoiles.com, add the domain to Cloudflare, then add it under
+  the Worker's *Settings → Domains & Routes*.
+
 ## Deploying elsewhere
 
 The build is fully static apart from `next/image` optimisation, so `next start`

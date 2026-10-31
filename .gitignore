@@ -49,3 +49,8 @@ AGENTS.md
 .windsurfrules
 .github/copilot-instructions.md
 GEMINI.md
+
+# cloudflare (OpenNext / wrangler)
+/.open-next/
+/.wrangler/
+.dev.vars*
