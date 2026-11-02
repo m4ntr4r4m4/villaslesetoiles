@@ -225,17 +225,17 @@ const SEASON = {
   easter: { fr: "Pâques", en: "Easter", es: "Semana Santa" },
 } satisfies Record<string, I18n>;
 
-const dakarNote = (peak: number): I18n => ({
-  fr: `Période du Dakar, du 20 au 26 janvier : + 15 à + ${peak} %`,
-  en: `Dakar week, 20–26 January: +15 to +${peak}%`,
-  es: `Semana del Dakar, del 20 al 26 de enero: + 15 a + ${peak} %`,
+const dakarNote = (peak: number, low = 15): I18n => ({
+  fr: `Période du Dakar, du 20 au 26 janvier : + ${low} à + ${peak} %`,
+  en: `Dakar week, 20–26 January: +${low} to +${peak}%`,
+  es: `Semana del Dakar, del 20 al 26 de enero: + ${low} a + ${peak} %`,
 });
 
-/** Surcharge on the nights of the Dakar week; `peak` applies to 22–24 January. */
-const dakarSurcharge = (peak: number): I18n => ({
-  fr: `Période du Dakar (20 au 26 janvier 2027) : + 15 % les nuits du 20, 21, 25 et 26 janvier, + ${peak} % les nuits du 22, 23 et 24 janvier.`,
-  en: `Dakar week (20–26 January 2027): +15% on the nights of 20, 21, 25 and 26 January, +${peak}% on the nights of 22, 23 and 24 January.`,
-  es: `Semana del Dakar (20 – 26 de enero de 2027): + 15 % las noches del 20, 21, 25 y 26 de enero, + ${peak} % las noches del 22, 23 y 24 de enero.`,
+/** Surcharge on the nights of the Dakar week: `low` on 20, 21, 25 and 26 January, `peak` on 22–24 January. */
+const dakarSurcharge = (peak: number, low = 15): I18n => ({
+  fr: `Période du Dakar (20 au 26 janvier 2027) : + ${low} % les nuits du 20, 21, 25 et 26 janvier, + ${peak} % les nuits du 22, 23 et 24 janvier.`,
+  en: `Dakar week (20–26 January 2027): +${low}% on the nights of 20, 21, 25 and 26 January, +${peak}% on the nights of 22, 23 and 24 January.`,
+  es: `Semana del Dakar (20 – 26 de enero de 2027): + ${low} % las noches del 20, 21, 25 y 26 de enero, + ${peak} % las noches del 22, 23 y 24 de enero.`,
 });
 
 const BREAKFAST: I18n = { fr: "Petit-déjeuner", en: "Breakfast", es: "Desayuno" };
@@ -246,7 +246,7 @@ const ON_SEASON_MIN: I18n = {
 };
 
 /** The 2026/2027 season calendar (nights). `dakarPeak` adds the Dakar-week surcharge note. */
-const calendar2026 = (dakarPeak?: number): Rates["calendar"] => [
+const calendar2026 = (dakarPeak?: number, dakarLow?: number): Rates["calendar"] => [
   { dates: { fr: "2 – 30 novembre 2026", en: "2–30 November 2026", es: "2 – 30 de noviembre de 2026" }, season: SEASON.mid },
   { dates: { fr: "1er – 18 décembre 2026", en: "1–18 December 2026", es: "1 – 18 de diciembre de 2026" }, season: SEASON.high },
   { dates: { fr: "19 – 25 décembre 2026", en: "19–25 December 2026", es: "19 – 25 de diciembre de 2026" }, season: SEASON.christmas },
@@ -257,7 +257,7 @@ const calendar2026 = (dakarPeak?: number): Rates["calendar"] => [
   {
     dates: { fr: "4 janvier – 5 février 2027", en: "4 January – 5 February 2027", es: "4 de enero – 5 de febrero de 2027" },
     season: SEASON.mid,
-    ...(dakarPeak ? { note: dakarNote(dakarPeak) } : {}),
+    ...(dakarPeak ? { note: dakarNote(dakarPeak, dakarLow) } : {}),
   },
   {
     dates: { fr: "6 février – 7 mars 2027", en: "6 February – 7 March 2027", es: "6 de febrero – 7 de marzo de 2027" },
@@ -628,7 +628,7 @@ const ALL_PROPERTIES: Property[] = [
     rates: {
       period: "2026/2027",
       seasons: seasons(1800, 2100, 2500, 2500, 3000, 3000),
-      calendar: calendar2026(),
+      calendar: calendar2026(35, 20),
       notes: [
         RATES_NOTE,
         {
@@ -636,6 +636,7 @@ const ALL_PROPERTIES: Property[] = [
           en: "Easter: €3,000 per night, based on a one-week stay.",
           es: "Semana Santa: 3.000 € por noche, sobre la base de una semana.",
         },
+        dakarSurcharge(35, 20),
       ],
     },
     bedrooms: [
