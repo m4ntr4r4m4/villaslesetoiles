@@ -133,7 +133,7 @@ export type Property = {
 
 /* ------------------------------------------------------------------------ */
 
-export const DESTINATIONS: Destination[] = [
+const ALL_DESTINATIONS: Destination[] = [
   {
     key: "marrakech",
     name: { fr: "Marrakech", en: "Marrakech", es: "Marrakech" },
@@ -333,7 +333,7 @@ const LINEN_UTILITIES: I18n = {
   es: "Ropa de casa, agua y electricidad",
 };
 
-export const ESTATES: Estate[] = [
+const ALL_ESTATES: Estate[] = [
   {
     slug: "domaine-etoile-des-sables-marrakech",
     destination: "marrakech",
@@ -433,7 +433,7 @@ export const ESTATES: Estate[] = [
 
 /* ------------------------------------------------------------------------ */
 
-export const PROPERTIES: Property[] = [
+const ALL_PROPERTIES: Property[] = [
   /* ---- Marrakech · Domaine Étoile des Sables ---------------------------- */
   {
     slug: "perle-des-sables-marrakech",
@@ -1249,6 +1249,26 @@ export const PROPERTIES: Property[] = [
 ];
 
 /* ------------------------------------------------------------------------ */
+
+/**
+ * Optional single-listing preview: NEXT_PUBLIC_SITE_ONLY=<estate or property slug>
+ * limits the whole site to that listing (an estate keeps its houses).
+ */
+const ONLY = process.env.NEXT_PUBLIC_SITE_ONLY;
+const onlyEstate = ONLY
+  ? ALL_ESTATES.find((e) => e.slug === ONLY) ??
+    ALL_ESTATES.find((e) => e.slug === ALL_PROPERTIES.find((p) => p.slug === ONLY)?.estate)
+  : undefined;
+
+export const PROPERTIES: Property[] = !ONLY
+  ? ALL_PROPERTIES
+  : ALL_PROPERTIES.filter((p) => p.slug === ONLY || (onlyEstate && p.estate === onlyEstate.slug));
+export const ESTATES: Estate[] = !ONLY ? ALL_ESTATES : onlyEstate ? [onlyEstate] : [];
+export const DESTINATIONS: Destination[] = !ONLY
+  ? ALL_DESTINATIONS
+  : ALL_DESTINATIONS.filter((d) =>
+      [...ESTATES, ...PROPERTIES].some((x) => x.destination === d.key),
+    );
 
 export const getProperty = (slug: string) => PROPERTIES.find((p) => p.slug === slug);
 export const getEstate = (slug: string) => ESTATES.find((e) => e.slug === slug);

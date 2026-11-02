@@ -54,3 +54,4 @@ GEMINI.md
 /.open-next/
 /.wrangler/
 .dev.vars*
+/.next-*/

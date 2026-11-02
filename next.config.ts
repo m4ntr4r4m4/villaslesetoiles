@@ -26,8 +26,14 @@ const RENAMED = [
   { source: "/:locale(fr|en|es)/villa-etoile-des-sables-marrakech", destination: "/:locale/domaine-etoile-des-sables-marrakech" },
 ];
 
+const ONLY = process.env.NEXT_PUBLIC_SITE_ONLY;
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Lets several dev servers (e.g. single-listing previews) run side by side.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
+  // Extra hosts allowed to load dev assets, e.g. a LAN IP: DEV_ORIGINS=192.168.1.53
+  allowedDevOrigins: process.env.DEV_ORIGINS?.split(",") ?? [],
   reactStrictMode: true,
 
   // Self-contained server bundle for the local systemd deployment. Vercel builds
@@ -47,7 +53,13 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
-      { source: "/", destination: "/fr", permanent: false },
+      // Single-listing site (NEXT_PUBLIC_SITE_ONLY): its page is the home page.
+      ...(ONLY
+        ? [
+            { source: "/", destination: `/fr/${ONLY}`, permanent: false },
+            { source: "/:locale(fr|en|es)", destination: `/:locale/${ONLY}`, permanent: false },
+          ]
+        : [{ source: "/", destination: "/fr", permanent: false }]),
       ...Object.entries(LEGACY).map(([source, destination]) => ({
         source,
         destination,

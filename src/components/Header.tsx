@@ -176,11 +176,11 @@ export function Header({ locale }: { locale: Locale }) {
             </button>
             <div
               id="properties-menu"
-              className={`absolute left-1/2 top-full w-[40rem] -translate-x-1/2 pt-4 transition-[opacity,visibility] duration-300 ${
+              className={`absolute left-1/2 top-full ${groups.length > 1 ? "w-[40rem]" : "w-[18rem]"} -translate-x-1/2 pt-4 transition-[opacity,visibility] duration-300 ${
                 propsOpen ? "visible opacity-100" : "invisible opacity-0"
               }`}
             >
-              <div className="grid grid-cols-3 gap-8 rounded-sm border border-line bg-bone px-7 py-6 shadow-[0_20px_50px_-24px_rgba(23,21,15,0.4)]">
+              <div className={`grid ${groups.length > 1 ? "grid-cols-3" : "grid-cols-1"} gap-8 rounded-sm border border-line bg-bone px-7 py-6 shadow-[0_20px_50px_-24px_rgba(23,21,15,0.4)]`}>
                 {groups.map((g) => (
                   <div key={g.heading}>
                     <p className="text-[0.65rem] tracking-[0.2em] uppercase text-brass-deep">
