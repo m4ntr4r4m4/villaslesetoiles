@@ -23,5 +23,21 @@
   },
   "observability": {
     "enabled": true
+  },
+  // Single-listing sites. Build each with its listing baked in, e.g.
+  //   NEXT_PUBLIC_SITE_ONLY=villa-inaia-marrakech npx opennextjs-cloudflare build
+  //   npx opennextjs-cloudflare deploy --env inaia
+  // Bindings are not inherited by environments, so they are repeated here.
+  "env": {
+    "inaia": {
+      "name": "villaslesetoiles-inaia",
+      "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "villaslesetoiles-inaia" }],
+      "images": { "binding": "IMAGES" }
+    },
+    "sables": {
+      "name": "villaslesetoiles-sables",
+      "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "villaslesetoiles-sables" }],
+      "images": { "binding": "IMAGES" }
+    }
   }
 }
