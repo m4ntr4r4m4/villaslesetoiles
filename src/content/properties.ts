@@ -225,42 +225,40 @@ const SEASON = {
   easter: { fr: "Pâques", en: "Easter", es: "Semana Santa" },
 } satisfies Record<string, I18n>;
 
-const dakarNote = (peak: number, low = 15): I18n => ({
-  fr: `Période du Dakar, du 20 au 26 janvier : + ${low} à + ${peak} %`,
-  en: `Dakar week, 20–26 January: +${low} to +${peak}%`,
-  es: `Semana del Dakar, del 20 al 26 de enero: + ${low} a + ${peak} %`,
-});
-
-/** Surcharge on the nights of the Dakar week: `low` on 20, 21, 25 and 26 January, `peak` on 22–24 January. */
-const dakarSurcharge = (peak: number, low = 15): I18n => ({
-  fr: `Période du Dakar (20 au 26 janvier 2027) : + ${low} % les nuits du 20, 21, 25 et 26 janvier, + ${peak} % les nuits du 22, 23 et 24 janvier.`,
-  en: `Dakar week (20–26 January 2027): +${low}% on the nights of 20, 21, 25 and 26 January, +${peak}% on the nights of 22, 23 and 24 January.`,
-  es: `Semana del Dakar (20 – 26 de enero de 2027): + ${low} % las noches del 20, 21, 25 y 26 de enero, + ${peak} % las noches del 22, 23 y 24 de enero.`,
-});
-
 /** A whole-euro amount, written the way each language writes prices. */
 const eur = (n: number): I18n => {
   const group = (sep: string) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
   return { fr: `${group(" ")} €`, en: `€${group(",")}`, es: `${group(".")} €` };
 };
+/** A surcharge on the season's rate. */
+const pct = (n: number): I18n => ({ fr: `+ ${n} %`, en: `+${n}%`, es: `+ ${n} %` });
 
-/** Dakar week at fixed nightly prices: `shoulder` on 20, 21, 25 and 26 January, `peak` on 22–24 January. */
-const dakarPricesNote = (shoulder: number, peak: number): I18n => {
-  const [a, b] = [eur(shoulder), eur(peak)];
-  return {
-    fr: `Période du Dakar, du 20 au 26 janvier : ${a.fr} à ${b.fr} la nuit`,
-    en: `Dakar week, 20–26 January: ${a.en} to ${b.en} per night`,
-    es: `Semana del Dakar, del 20 al 26 de enero: de ${a.es} a ${b.es} por noche`,
-  };
+/**
+ * Special rates for two sets of January 2027 nights: `first` on the nights of
+ * 20, 21, 25 and 26 January, `second` on the nights of 22, 23 and 24 January.
+ */
+const JANUARY_NIGHTS = {
+  first: { fr: "Nuits du 20, 21, 25 et 26 janvier", en: "Nights of 20, 21, 25 and 26 January", es: "Noches del 20, 21, 25 y 26 de enero" },
+  second: { fr: "Nuits du 22, 23 et 24 janvier", en: "Nights of 22, 23 and 24 January", es: "Noches del 22, 23 y 24 de enero" },
 };
-const dakarPrices = (shoulder: number, peak: number): I18n => {
-  const [a, b] = [eur(shoulder), eur(peak)];
-  return {
-    fr: `Période du Dakar (20 au 26 janvier 2027) : ${a.fr} la nuit les 20, 21, 25 et 26 janvier, ${b.fr} la nuit les 22, 23 et 24 janvier.`,
-    en: `Dakar week (20–26 January 2027): ${a.en} per night on 20, 21, 25 and 26 January, ${b.en} per night on 22, 23 and 24 January.`,
-    es: `Semana del Dakar (20 – 26 de enero de 2027): ${a.es} por noche los días 20, 21, 25 y 26 de enero, ${b.es} por noche los días 22, 23 y 24 de enero.`,
-  };
-};
+const YEAR_2027: I18n = { fr: " 2027", en: " 2027", es: " de 2027" };
+
+/** Rate notes: one line per set of nights. */
+const januaryRates = (first: I18n, second: I18n): I18n[] =>
+  ([[JANUARY_NIGHTS.first, first], [JANUARY_NIGHTS.second, second]] as const).map(([nights, rate]) => ({
+    fr: `${nights.fr}${YEAR_2027.fr} : ${rate.fr}`,
+    en: `${nights.en}${YEAR_2027.en}: ${rate.en}`,
+    es: `${nights.es}${YEAR_2027.es}: ${rate.es}`,
+  }));
+
+const lowerFirst = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
+
+/** The same rates on the January row of the season calendar. */
+const januaryNote = (first: I18n, second: I18n): I18n => ({
+  fr: `${JANUARY_NIGHTS.first.fr} : ${first.fr} · ${lowerFirst(JANUARY_NIGHTS.second.fr)} : ${second.fr}`,
+  en: `${JANUARY_NIGHTS.first.en}: ${first.en} · ${lowerFirst(JANUARY_NIGHTS.second.en)}: ${second.en}`,
+  es: `${JANUARY_NIGHTS.first.es}: ${first.es} · ${lowerFirst(JANUARY_NIGHTS.second.es)}: ${second.es}`,
+});
 
 const BREAKFAST: I18n = { fr: "Petit-déjeuner", en: "Breakfast", es: "Desayuno" };
 const ON_SEASON_MIN: I18n = {
@@ -269,8 +267,8 @@ const ON_SEASON_MIN: I18n = {
   es: "Estancia mínima según la temporada: de 3 a 7 noches (ver tarifas)",
 };
 
-/** The 2026/2027 season calendar (nights). `dakar` is the Dakar-week note on the January row. */
-const calendar2026 = (dakar?: I18n): Rates["calendar"] => [
+/** The 2026/2027 season calendar (nights). `january` is the special-rate note on the January row. */
+const calendar2026 = (january?: I18n): Rates["calendar"] => [
   { dates: { fr: "2 – 30 novembre 2026", en: "2–30 November 2026", es: "2 – 30 de noviembre de 2026" }, season: SEASON.mid },
   { dates: { fr: "1er – 18 décembre 2026", en: "1–18 December 2026", es: "1 – 18 de diciembre de 2026" }, season: SEASON.high },
   { dates: { fr: "19 – 25 décembre 2026", en: "19–25 December 2026", es: "19 – 25 de diciembre de 2026" }, season: SEASON.christmas },
@@ -281,7 +279,7 @@ const calendar2026 = (dakar?: I18n): Rates["calendar"] => [
   {
     dates: { fr: "4 janvier – 5 février 2027", en: "4 January – 5 February 2027", es: "4 de enero – 5 de febrero de 2027" },
     season: SEASON.mid,
-    ...(dakar ? { note: dakar } : {}),
+    ...(january ? { note: january } : {}),
   },
   {
     dates: { fr: "6 février – 7 mars 2027", en: "6 February – 7 March 2027", es: "6 de febrero – 7 de marzo de 2027" },
@@ -652,7 +650,7 @@ const ALL_PROPERTIES: Property[] = [
     rates: {
       period: "2026/2027",
       seasons: seasons(1800, 2100, 2500, 2500, 3000, 3000),
-      calendar: calendar2026(dakarPricesNote(3276, 3690)),
+      calendar: calendar2026(januaryNote(eur(3276), eur(3690))),
       notes: [
         RATES_NOTE,
         {
@@ -660,7 +658,7 @@ const ALL_PROPERTIES: Property[] = [
           en: "Easter: €3,000 per night, based on a one-week stay.",
           es: "Semana Santa: 3.000 € por noche, sobre la base de una semana.",
         },
-        dakarPrices(3276, 3690),
+        ...januaryRates(eur(3276), eur(3690)),
       ],
     },
     bedrooms: [
@@ -771,7 +769,7 @@ const ALL_PROPERTIES: Property[] = [
     rates: {
       period: "2026/2027",
       seasons: seasons(500, 600, 800, 800, 900, 1000),
-      calendar: calendar2026(dakarPricesNote(897, 936)),
+      calendar: calendar2026(januaryNote(eur(897), eur(936))),
       notes: [
         RATES_NOTE,
         {
@@ -779,7 +777,7 @@ const ALL_PROPERTIES: Property[] = [
           en: "Easter: school-holiday rate (€800 per night).",
           es: "Semana Santa: tarifa de vacaciones escolares (800 € por noche).",
         },
-        dakarPrices(897, 936),
+        ...januaryRates(eur(897), eur(936)),
       ],
     },
     bedrooms: [
@@ -947,7 +945,7 @@ const ALL_PROPERTIES: Property[] = [
     rates: {
       period: "2026/2027",
       seasons: seasons(600, 750, 900, 980, 1000, 1300),
-      calendar: calendar2026(dakarNote(30)),
+      calendar: calendar2026(januaryNote(pct(15), pct(30))),
       notes: [
         RATES_NOTE,
         {
@@ -955,7 +953,7 @@ const ALL_PROPERTIES: Property[] = [
           en: "Easter: school-holiday rate (€980 per night).",
           es: "Semana Santa: tarifa de vacaciones escolares (980 € por noche).",
         },
-        dakarSurcharge(30),
+        ...januaryRates(pct(15), pct(30)),
       ],
     },
     bedrooms: [
