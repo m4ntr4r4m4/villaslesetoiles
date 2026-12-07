@@ -30,6 +30,8 @@ const ONLY = process.env.NEXT_PUBLIC_SITE_ONLY;
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Next.js upgrade reminders follow the security policy (`next upgrade --agent`).
+  experimental: { agentUpgrade: "security" },
   // Lets several dev servers (e.g. single-listing previews) run side by side.
   distDir: process.env.NEXT_DIST_DIR || ".next",
   // Extra hosts allowed to load dev assets, e.g. a LAN IP: DEV_ORIGINS=192.168.1.53
