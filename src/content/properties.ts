@@ -251,15 +251,6 @@ const januaryRates = (first: I18n, second: I18n): I18n[] =>
     es: `${nights.es}${YEAR_2027.es}: ${rate.es}`,
   }));
 
-const lowerFirst = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
-
-/** The same rates on the January row of the season calendar. */
-const januaryNote = (first: I18n, second: I18n): I18n => ({
-  fr: `${JANUARY_NIGHTS.first.fr} : ${first.fr} · ${lowerFirst(JANUARY_NIGHTS.second.fr)} : ${second.fr}`,
-  en: `${JANUARY_NIGHTS.first.en}: ${first.en} · ${lowerFirst(JANUARY_NIGHTS.second.en)}: ${second.en}`,
-  es: `${JANUARY_NIGHTS.first.es}: ${first.es} · ${lowerFirst(JANUARY_NIGHTS.second.es)}: ${second.es}`,
-});
-
 const BREAKFAST: I18n = { fr: "Petit-déjeuner", en: "Breakfast", es: "Desayuno" };
 const ON_SEASON_MIN: I18n = {
   fr: "Séjour minimum selon la saison : de 3 à 7 nuits (voir les tarifs)",
@@ -267,8 +258,8 @@ const ON_SEASON_MIN: I18n = {
   es: "Estancia mínima según la temporada: de 3 a 7 noches (ver tarifas)",
 };
 
-/** The 2026/2027 season calendar (nights). `january` is the special-rate note on the January row. */
-const calendar2026 = (january?: I18n): Rates["calendar"] => [
+/** The 2026/2027 season calendar (nights). */
+const calendar2026 = (): Rates["calendar"] => [
   { dates: { fr: "2 – 30 novembre 2026", en: "2–30 November 2026", es: "2 – 30 de noviembre de 2026" }, season: SEASON.mid },
   { dates: { fr: "1er – 18 décembre 2026", en: "1–18 December 2026", es: "1 – 18 de diciembre de 2026" }, season: SEASON.high },
   { dates: { fr: "19 – 25 décembre 2026", en: "19–25 December 2026", es: "19 – 25 de diciembre de 2026" }, season: SEASON.christmas },
@@ -279,7 +270,6 @@ const calendar2026 = (january?: I18n): Rates["calendar"] => [
   {
     dates: { fr: "4 janvier – 5 février 2027", en: "4 January – 5 February 2027", es: "4 de enero – 5 de febrero de 2027" },
     season: SEASON.mid,
-    ...(january ? { note: january } : {}),
   },
   {
     dates: { fr: "6 février – 7 mars 2027", en: "6 February – 7 March 2027", es: "6 de febrero – 7 de marzo de 2027" },
@@ -650,7 +640,7 @@ const ALL_PROPERTIES: Property[] = [
     rates: {
       period: "2026/2027",
       seasons: seasons(1800, 2100, 2500, 2500, 3000, 3000),
-      calendar: calendar2026(januaryNote(eur(3276), eur(3690))),
+      calendar: calendar2026(),
       notes: [
         RATES_NOTE,
         {
@@ -769,7 +759,7 @@ const ALL_PROPERTIES: Property[] = [
     rates: {
       period: "2026/2027",
       seasons: seasons(500, 600, 800, 800, 900, 1000),
-      calendar: calendar2026(januaryNote(eur(897), eur(936))),
+      calendar: calendar2026(),
       notes: [
         RATES_NOTE,
         {
@@ -945,7 +935,7 @@ const ALL_PROPERTIES: Property[] = [
     rates: {
       period: "2026/2027",
       seasons: seasons(600, 750, 900, 980, 1000, 1300),
-      calendar: calendar2026(januaryNote(pct(15), pct(30))),
+      calendar: calendar2026(),
       notes: [
         RATES_NOTE,
         {
