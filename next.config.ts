@@ -36,6 +36,11 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: process.env.DEV_ORIGINS?.split(",") ?? [],
   reactStrictMode: true,
 
+  experimental: {
+    // Lets `next upgrade --agent` keep this app on security releases.
+    agentUpgrade: "security",
+  },
+
   // Self-contained server bundle for the local systemd deployment. Vercel builds
   // Next natively and does not want a standalone bundle, so skip it there.
   output: process.env.VERCEL ? undefined : "standalone",
