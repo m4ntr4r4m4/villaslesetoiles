@@ -202,9 +202,9 @@ const STAFF: I18n = {
   es: "Personal de servicio incluido durante toda la estancia",
 };
 const SHARED_COURT: I18n = {
-  fr: "Terrain multisport (pickleball, basket, mini-foot, volley), partagé avec les maisons du domaine",
-  en: "Multi-sport court (pickleball, basketball, five-a-side football, volleyball), shared with the estate’s houses",
-  es: "Pista multideporte (pickleball, baloncesto, minifútbol, voleibol), compartida con las casas del dominio",
+  fr: "Terrain multisport (pickleball, basket, mini-foot), partagé avec les maisons du domaine",
+  en: "Multi-sport court (pickleball, basketball, five-a-side football), shared with the estate’s houses",
+  es: "Pista multideporte (pickleball, baloncesto, minifútbol), compartida con las casas del dominio",
 };
 const NO_EVENTS: I18n = {
   fr: "Fêtes et événements non autorisés",
@@ -368,9 +368,9 @@ const ALL_ESTATES: Estate[] = [
         es: "Unas 2 hectáreas de jardines y olivar",
       },
       {
-        fr: "Terrain multisport clos : pickleball, basket, mini-foot, volley, partagé par les maisons",
-        en: "Enclosed multi-sport court: pickleball, basketball, five-a-side football, volleyball, shared by the houses",
-        es: "Pista multideporte cerrada: pickleball, baloncesto, minifútbol, voleibol, compartida por las casas",
+        fr: "Terrain multisport clos : pickleball, basket, mini-foot, partagé par les maisons",
+        en: "Enclosed multi-sport court: pickleball, basketball, five-a-side football, shared by the houses",
+        es: "Pista multideporte cerrada: pickleball, baloncesto, minifútbol, compartida por las casas",
       },
       {
         fr: "Trois maisons indépendantes ; Casa et Cocon partagent un portail d’entrée",
@@ -391,9 +391,9 @@ const ALL_ESTATES: Estate[] = [
     feature: {
       title: { fr: "Le terrain multisport", en: "The multi-sport court", es: "La pista multideporte" },
       text: {
-        fr: "Sur le domaine, un grand terrain clos et grillagé, partagé par les trois maisons : pickleball, basket, mini-foot, volley, et de quoi improviser tous les matchs en famille ou entre amis.",
-        en: "On the estate, a large enclosed, netted court shared by the three houses: pickleball, basketball, five-a-side football, volleyball, and room for any game you care to start with family or friends.",
-        es: "En el dominio, una gran pista cerrada y con red, compartida por las tres casas: pickleball, baloncesto, minifútbol, voleibol y espacio para improvisar cualquier partido en familia o entre amigos.",
+        fr: "Sur le domaine, un grand terrain clos et grillagé, partagé par les trois maisons : pickleball, basket et mini-foot, et de quoi improviser tous les matchs en famille ou entre amis.",
+        en: "On the estate, a large enclosed, netted court shared by the three houses: pickleball, basketball and five-a-side football, and room for any game you care to start with family or friends.",
+        es: "En el dominio, una gran pista cerrada y con red, compartida por las tres casas: pickleball, baloncesto y minifútbol, y espacio para improvisar cualquier partido en familia o entre amigos.",
       },
       photo: 17,
     },
@@ -421,7 +421,7 @@ const ALL_ESTATES: Estate[] = [
     hero: 1,
     location: MARRAKECH_PALMERAIE,
     pending: [
-      "Terrain multisport mis en avant (section dédiée + pictogramme) : pickleball, basket, mini-foot et volley (confirmés par le propriétaire). Éclairage de nuit ?",
+      "Terrain multisport mis en avant (section dédiée + pictogramme) : pickleball, basket et mini-foot (confirmés par le propriétaire ; volley retiré). Éclairage de nuit ?",
       "Le terrain multisport avec pickleball partagé est confirmé par les fiches Perle et Kasbah ; le terrain de pétanque est propre à Perle des Sables (précisé par le propriétaire).",
       "Palmeraie confirmée par les fiches ; reste la position exacte à afficher sur la carte.",
       "Surface : le cahier des charges indique environ 2 ha pour le domaine, la fiche Perle un « jardin clos d’un hectare et demi » : confirmer les deux chiffres.",
