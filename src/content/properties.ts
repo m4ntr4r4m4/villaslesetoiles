@@ -106,7 +106,7 @@ export type Property = {
   locality: I18n;
   tagline: I18n;
   intro: I18n[];
-  capacity: { bedrooms?: number; bathrooms?: number; guests?: number; area?: number };
+  capacity: { bedrooms?: number; bathrooms?: number; guestWc?: boolean; guests?: number; area?: number };
   /** Short chips under the hero, beyond the capacity figures. */
   highlights: Fact[];
   amenities: I18n[];
@@ -425,7 +425,6 @@ const ALL_ESTATES: Estate[] = [
       "Le terrain multisport avec pickleball partagé est confirmé par les fiches Perle et Kasbah ; le terrain de pétanque est propre à Perle des Sables (précisé par le propriétaire).",
       "Palmeraie confirmée par les fiches ; reste la position exacte à afficher sur la carte.",
       "Surface : le cahier des charges indique environ 2 ha pour le domaine, la fiche Perle un « jardin clos d’un hectare et demi » : confirmer les deux chiffres.",
-      "Temps de trajet : la fiche Perle indique la Médina à 20-25 min (aéroport 30-35 min), la fiche Kasbah 15 min pour le même domaine : harmoniser.",
       "La photo d’ouverture (pelouse et piscine) et la vue aérienne (photo 2) semblent retouchées : confirmer qu’elles peuvent être publiées.",
     ],
   },
@@ -468,7 +467,7 @@ const ALL_PROPERTIES: Property[] = [
         es: "Una casa pensada para reunirse, en familia, entre amigos o para un retiro de bienestar. Limpieza, cocina, jardín y vigilancia corren a cargo del equipo in situ durante toda la estancia.",
       },
     ],
-    capacity: { bedrooms: 6, bathrooms: 7, guests: 14, area: 1100 },
+    capacity: { bedrooms: 6, bathrooms: 7, guestWc: true, guests: 14, area: 1100 },
     highlights: [
       {
         icon: "pool",
@@ -663,7 +662,7 @@ const ALL_PROPERTIES: Property[] = [
       "Salle de sport : la fiche n’en dit pas plus ; l’équipement listé (cardio, musculation, haltères 5-30 kg, sac de frappe) est décrit d’après les photos 52-53 — à confirmer.",
       "La piscine intérieure a été supprimée (une salle de sport la remplace) : retirée du site. La vue sur l’Atlas, reprise de l’ancien site, reste à confirmer.",
       "Tarifs, suppléments (chauffage piscine, hammam, massages, repas), réduction semaine et conditions mis à jour d’après la « Grille tarifaire 2026-2027 v2 ». Le supplément de 300 €/semaine au-delà de 12 personnes ne figure pas dans la grille : le garder ?",
-      "Arrivée et départ : heures non indiquées dans la grille (Casa 16h-11h, Inaïa 15h-11h).",
+      "Arrivée et départ : heures non indiquées dans la grille (Casa 16h-11h, Inaïa 16h-11h).",
       "Photos des chambres attribuées d’après les fichiers « chambre 1 - 1 » à « chambre 6 » envoyés le 30/10 (2 photos pour les chambres 1 et 2, 1 pour les chambres 3 à 6 ; la 2e photo de la chambre 3 a été retirée). Seules ces photos sont utilisées pour les chambres.",
       "Les photos « fire1/2/3 » (cheminée retouchée) n’ont pas été publiées : à confirmer.",
     ],
@@ -696,9 +695,9 @@ const ALL_PROPERTIES: Property[] = [
         es: "Cuatro dormitorios con cama king size, tres baños y un aseo de cortesía acogen a ocho personas. Un gran salón abierto al jardín, un comedor, un despacho, una cocina equipada y una terraza a la sombra para comer fuera; la casa cuenta también con gimnasio y sala de masajes.",
       },
       {
-        fr: "On y vient pour se reposer, bouger un peu, manger dehors à l’ombre et profiter du calme de la campagne, à quinze minutes seulement de l’animation de la Médina.",
-        en: "Come here to rest, move a little, eat outside in the shade and enjoy the quiet of the countryside, only fifteen minutes from the bustle of the Medina.",
-        es: "Se viene aquí a descansar, moverse un poco, comer fuera a la sombra y disfrutar de la calma del campo, a solo quince minutos del bullicio de la Medina.",
+        fr: "On y vient pour se reposer, bouger un peu, manger dehors à l’ombre et profiter du calme de la campagne, à 20-25 minutes seulement de l’animation de la Médina et à 30-35 minutes de l’aéroport.",
+        en: "Come here to rest, move a little, eat outside in the shade and enjoy the quiet of the countryside, only 20–25 minutes from the bustle of the Medina and 30–35 minutes from the airport.",
+        es: "Se viene aquí a descansar, moverse un poco, comer fuera a la sombra y disfrutar de la calma del campo, a solo 20-25 minutos del bullicio de la Medina y a 30-35 minutos del aeropuerto.",
       },
     ],
     capacity: { bedrooms: 4, bathrooms: 3, guests: 8 },
@@ -766,7 +765,11 @@ const ALL_PROPERTIES: Property[] = [
     ],
     location: {
       ...MARRAKECH_PALMERAIE,
-      access: { fr: "Médina à 15 minutes", en: "Medina 15 minutes away", es: "Medina a 15 minutos" },
+      access: {
+        fr: "Médina à 20-25 minutes · aéroport à 30-35 minutes",
+        en: "Medina 20–25 minutes away · airport 30–35 minutes",
+        es: "Medina a 20-25 minutos · aeropuerto a 30-35 minutos",
+      },
     },
     photoKey: "casa",
     hero: 1,
@@ -868,9 +871,9 @@ const ALL_PROPERTIES: Property[] = [
         es: "Cinco suites con cama king size y baño propio acogen a diez personas. La suite principal tiene una bañera exenta frente a las vistas, y una suite en la planta superior tiene su propia terraza. Un gran salón con chimenea, un patio interior ajardinado, un comedor para diez y una cocina equipada completan la casa.",
       },
       {
-        fr: "La villa se trouve dans un quartier résidentiel calme, juste à côté d’Amelkis et de son golf, à quinze minutes de la Médina.",
-        en: "The villa stands in a quiet residential area, right next to Amelkis and its golf course, fifteen minutes from the Medina.",
-        es: "La villa se encuentra en un barrio residencial tranquilo, justo al lado de Amelkis y su golf, a quince minutos de la Medina.",
+        fr: "La villa se trouve dans un quartier résidentiel calme, juste à côté d’Amelkis et de son golf, à 15-20 minutes de la Médina et à 25-30 minutes de l’aéroport.",
+        en: "The villa stands in a quiet residential area, right next to Amelkis and its golf course, 15–20 minutes from the Medina and 25–30 minutes from the airport.",
+        es: "La villa se encuentra en un barrio residencial tranquilo, justo al lado de Amelkis y su golf, a 15-20 minutos de la Medina y a 25-30 minutos del aeropuerto.",
       },
     ],
     capacity: { bedrooms: 5, bathrooms: 5, guests: 10 },
@@ -911,7 +914,7 @@ const ALL_PROPERTIES: Property[] = [
     conditions: [
       ON_SEASON_MIN,
       { fr: "Caution de 3 000 €", en: "€3,000 deposit", es: "Fianza de 3.000 €" },
-      { fr: "Arrivée à partir de 15 h, départ avant 11 h", en: "Check-in from 3 pm, check-out by 11 am", es: "Llegada a partir de las 15:00, salida antes de las 11:00" },
+      { fr: "Arrivée à partir de 16 h, départ avant 11 h", en: "Check-in from 4 pm, check-out by 11 am", es: "Llegada a partir de las 16:00, salida antes de las 11:00" },
       {
         fr: "Arrivée anticipée en matinée : 50 % du prix d’une nuit",
         en: "Early morning check-in: 50% of one night’s rate",
@@ -950,7 +953,11 @@ const ALL_PROPERTIES: Property[] = [
       lat: 31.585,
       lng: -7.94,
       zoom: 12,
-      access: { fr: "Médina à 15 minutes", en: "Medina 15 minutes away", es: "Medina a 15 minutos" },
+      access: {
+        fr: "Médina à 15-20 minutes · aéroport à 25-30 minutes",
+        en: "Medina 15–20 minutes away · airport 25–30 minutes",
+        es: "Medina a 15-20 minutos · aeropuerto a 25-30 minutos",
+      },
     },
     photoKey: "inaia",
     hero: 1,

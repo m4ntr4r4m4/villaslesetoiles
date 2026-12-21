@@ -91,6 +91,7 @@ const fr = {
   spec: {
     bedrooms: (v: number) => n(v, "chambre", "chambres"),
     bathrooms: (v: number) => n(v, "salle de bain", "salles de bain"),
+    guestWc: " + WC invités",
     guests: (v: number) => `Jusqu’à ${v} personnes`,
     people: (v: number) => `${v} personnes`,
     area: (v: number) => `${v.toLocaleString("fr-FR")} m²`,
@@ -244,6 +245,7 @@ const en: Dict = {
   spec: {
     bedrooms: (v: number) => n(v, "bedroom", "bedrooms"),
     bathrooms: (v: number) => n(v, "bathroom", "bathrooms"),
+    guestWc: " + guest WC",
     guests: (v: number) => `Up to ${v} guests`,
     people: (v: number) => `${v} guests`,
     area: (v: number) => `${v.toLocaleString("en-GB")} m²`,
@@ -397,6 +399,7 @@ const es: Dict = {
   spec: {
     bedrooms: (v: number) => n(v, "dormitorio", "dormitorios"),
     bathrooms: (v: number) => n(v, "baño", "baños"),
+    guestWc: " + aseo de cortesía",
     guests: (v: number) => `Hasta ${v} personas`,
     people: (v: number) => `${v} personas`,
     area: (v: number) => `${v.toLocaleString("es-ES")} m²`,

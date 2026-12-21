@@ -9,7 +9,7 @@ export function factsOf(p: Property, locale: Locale): { icon: FactIcon; label: s
   const out: { icon: FactIcon; label: string }[] = [];
   if (c.area) out.push({ icon: "area", label: s.area(c.area) });
   if (c.bedrooms) out.push({ icon: "bed", label: s.bedrooms(c.bedrooms) });
-  if (c.bathrooms) out.push({ icon: "bath", label: s.bathrooms(c.bathrooms) });
+  if (c.bathrooms) out.push({ icon: "bath", label: s.bathrooms(c.bathrooms) + (c.guestWc ? s.guestWc : "") });
   if (c.guests) out.push({ icon: "guests", label: s.guests(c.guests) });
   for (const h of p.highlights) out.push({ icon: h.icon, label: h.label[locale] });
   return out;
