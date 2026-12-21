@@ -30,16 +30,13 @@ const ONLY = process.env.NEXT_PUBLIC_SITE_ONLY;
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Next.js upgrade reminders follow the security policy (`next upgrade --agent`).
+  experimental: { agentUpgrade: "security" },
   // Lets several dev servers (e.g. single-listing previews) run side by side.
   distDir: process.env.NEXT_DIST_DIR || ".next",
   // Extra hosts allowed to load dev assets, e.g. a LAN IP: DEV_ORIGINS=192.168.1.53
   allowedDevOrigins: process.env.DEV_ORIGINS?.split(",") ?? [],
   reactStrictMode: true,
-
-  experimental: {
-    // Lets `next upgrade --agent` keep this app on security releases.
-    agentUpgrade: "security",
-  },
 
   // Self-contained server bundle for the local systemd deployment. Vercel builds
   // Next natively and does not want a standalone bundle, so skip it there.
